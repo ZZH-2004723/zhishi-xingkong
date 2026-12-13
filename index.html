@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>知识星空 · 项目列表</title>
+<style>
+:root{--font:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;font-family:var(--font);color:#f4f7ff;position:relative;overflow-x:hidden;
+  background:radial-gradient(1200px 800px at 18% 8%,#24368f 0%,#111b55 42%,#070b26 72%,#04061a 100%);
+  display:flex;align-items:center;justify-content:center;padding:24px}
+.wrap{max-width:620px;width:100%;text-align:center;position:relative;z-index:2}
+h1{margin:8px 0 6px;font-size:46px;font-weight:900;letter-spacing:4px;
+  background:linear-gradient(100deg,#fff,#ffe9a6 40%,#78dcff);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 20px rgba(120,220,255,.3))}
+.sub{margin:0 0 34px;color:#a9b6ea;letter-spacing:2px;font-size:15px}
+.card{display:flex;align-items:center;gap:16px;text-align:left;text-decoration:none;color:#f4f7ff;
+  background:linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.05)) padding-box,linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 38%,rgba(120,220,255,.4) 70%,rgba(255,140,200,.4)) border-box;
+  border:1px solid transparent;border-radius:20px;padding:18px 20px;
+  box-shadow:0 6px 14px rgba(0,0,0,.34),0 30px 70px rgba(2,5,24,.62),inset 0 1px 0 rgba(255,255,255,.24);
+  transition:transform .2s cubic-bezier(.22,.8,.24,1),box-shadow .25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.48),0 0 42px rgba(120,220,255,.28),inset 0 1px 0 rgba(255,255,255,.42)}
+.cover{width:62px;height:62px;flex:none;border-radius:12px;background:linear-gradient(135deg,#f0a92e,#c88a2a);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:#fff;box-shadow:inset 0 -4px 8px rgba(0,0,0,.25),0 6px 14px rgba(240,169,46,.4)}
+.info{flex:1;min-width:0}
+.name{font-size:18px;font-weight:800;margin:0 0 5px;letter-spacing:1px}
+.desc{font-size:13px;color:#a9b6ea;margin:0;line-height:1.7}
+.arrow{font-size:22px;color:#78dcff;flex:none}
+.more{margin:30px 0 0;font-size:14px;color:#a9b6ea;letter-spacing:1px}
+@media (max-width:560px){h1{font-size:36px}.card{padding:14px 16px}.cover{width:52px;height:52px;font-size:24px}}
+</style>
+<style id="v2">
+/* ===== V2 光影层：入口页交互细化（文案与结构不变） ===== */
+@keyframes ix-drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(4vw,-3vh,0) scale(1.12)}100%{transform:translate3d(-3vw,4vh,0) scale(1.04)}}
+@keyframes ix-grad{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes ix-in{0%{opacity:0;translate:0 16px;filter:blur(6px)}100%{opacity:1;translate:0 0;filter:none}}
+@keyframes ix-grain{0%{transform:translate3d(0,0,0)}25%{transform:translate3d(-1%,1%,0)}50%{transform:translate3d(1%,-1%,0)}75%{transform:translate3d(-1%,-1%,0)}100%{transform:translate3d(0,0,0)}}
+.ix-aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ix-aurora i{position:absolute;border-radius:50%;filter:blur(46px);opacity:.5;animation:ix-drift 28s ease-in-out infinite alternate}
+.ix-aurora .a{width:52vmax;height:52vmax;left:-18vmax;top:-22vmax;background:radial-gradient(circle,rgba(96,110,255,.6),rgba(96,110,255,0) 68%)}
+.ix-aurora .b{width:44vmax;height:44vmax;right:-16vmax;top:4vh;background:radial-gradient(circle,rgba(255,111,192,.45),rgba(255,111,192,0) 68%);animation-delay:-8s}
+.ix-aurora .c{width:48vmax;height:48vmax;left:18vw;bottom:-26vmax;background:radial-gradient(circle,rgba(47,214,255,.42),rgba(47,214,255,0) 68%);animation-delay:-15s}
+.ix-grain{position:fixed;inset:-6%;z-index:1;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  background-size:180px 180px;animation:ix-grain 9s steps(4) infinite}
+#ixsky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+body{overflow-x:hidden}
+.wrap{z-index:2}
+h1{background-size:170% auto;animation:ix-grad 14s linear infinite}
+.sub{animation:ix-in .8s cubic-bezier(.22,.8,.24,1) both .08s}
+.card{will-change:transform;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .3s cubic-bezier(.22,.8,.24,1),box-shadow .3s,translate .3s}
+.card::after{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;mix-blend-mode:screen;opacity:.85;
+  background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.16) 45%,rgba(255,255,255,.6) 50%,rgba(255,255,255,.16) 55%,rgba(255,255,255,0) 70%);
+  transform:translateX(-140%);transition:transform 1.05s cubic-bezier(.22,.8,.24,1)}
+.card:hover::after{transform:translateX(140%)}
+.card:hover{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));translate:0 -4px}
+.card::before{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;opacity:var(--gl,0);transition:opacity .3s;
+  background:radial-gradient(260px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.22),rgba(255,255,255,0) 70%)}
+.card{position:relative;overflow:hidden}
+.cover{position:relative;box-shadow:inset 0 -4px 8px rgba(0,0,0,.25),0 6px 18px rgba(240,169,46,.45),0 0 0 1px rgba(255,255,255,.25)}
+.cover::after{content:"";position:absolute;inset:0;border-radius:12px;
+  background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%)}
+.arrow{transition:transform .3s cubic-bezier(.22,.8,.24,1),color .3s}
+.card:hover .arrow{transform:translateX(6px)}
+.name{transition:letter-spacing .35s}
+.card:hover .name{letter-spacing:1.6px}
+.more{animation:ix-in .8s cubic-bezier(.22,.8,.24,1) both .55s}
+@media (prefers-reduced-motion:reduce){.ix-aurora i,.ix-grain,h1,.sub,.card,.more{animation:none!important}}
+
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>知识星空</h1>
+    <p class="sub">课程互动学习平台</p>
+    <a class="card" href="./elementary-school/elementary-school.html">
+      <span class="cover">知</span>
+      <span class="info">
+        <p class="name">知识星空 · 小学</p>
+        <p class="desc">语文 / 数学 / 道德与法治 / 体育与健康 / 音乐 / 美术 / 科学 / 英语 / 信息科技 / 劳动及综合实践<br>目前数学全年级可用，更多科目陆续开发中</p>
+      </span>
+      <span class="arrow">→</span>
+    </a>
+    <p class="more">更多项目正在开发，敬请期待</p>
+  </div>
+<script id="v2js">
+/* ===== V2 交互层：真实感星空 + 卡片立体反馈（文案与结构不变） ===== */
+(function(){
+'use strict';
+if(window.__ix)return;window.__ix=1;
+var d=document,body=d.body;
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+var aur=d.createElement('div');aur.className='ix-aurora';aur.setAttribute('aria-hidden','true');
+aur.innerHTML='<i class="a"></i><i class="b"></i><i class="c"></i>';
+body.insertBefore(aur,body.firstChild);
+var gr=d.createElement('div');gr.className='ix-grain';gr.setAttribute('aria-hidden','true');body.appendChild(gr);
+
+/* ---------- 星空：恒星色温 + 星等分布 + 银河带 + 缓慢周日运动 ---------- */
+var skyC=d.createElement('canvas');skyC.id='ixsky';skyC.setAttribute('aria-hidden','true');
+body.insertBefore(skyC,d.querySelector('.wrap'));
+var sc=skyC.getContext('2d'),SW=0,SH=0,SD=1,SST=[],SMW=null;
+function cl(v){return v<0?0:v>1?1:v;}
+function rnd(a,b){return a+Math.random()*(b-a);}
+function bb(t){
+  t=Math.max(1800,Math.min(22000,t));var T=t/100,r,g,b;
+  if(T<=66){r=255;g=99.4708025861*Math.log(T)-161.1195681661;}
+  else{r=329.698727446*Math.pow(T-60,-0.1332047592);g=288.1221695283*Math.pow(T-60,-0.0755148492);}
+  if(T>=66)b=255;else if(T<=19)b=0;else b=138.5177312231*Math.log(T-10)-305.0447927307;
+  return [cl(r/255),cl(g/255),cl(b/255)];
+}
+var SPR=[],SPN=10;
+function sprites(){
+  SPR=[];
+  for(var i=0;i<SPN;i++){
+    var c=bb(2600+i*(19000/(SPN-1)));
+    var r=Math.round((c[0]*0.42+0.58)*255),g=Math.round((c[1]*0.42+0.58)*255),b=Math.round((c[2]*0.42+0.58)*255);
+    var s=64,e=d.createElement('canvas');e.width=e.height=s;
+    var x=e.getContext('2d'),q=x.createRadialGradient(32,32,0,32,32,32);
+    q.addColorStop(0,'rgba(255,255,255,1)');
+    q.addColorStop(.10,'rgba('+r+','+g+','+b+',.92)');
+    q.addColorStop(.26,'rgba('+r+','+g+','+b+',.34)');
+    q.addColorStop(.55,'rgba('+r+','+g+','+b+',.09)');
+    q.addColorStop(1,'rgba('+r+','+g+','+b+',0)');
+    x.fillStyle=q;x.fillRect(0,0,s,s);SPR.push(e);
+  }
+}
+function milky(){
+  SMW=d.createElement('canvas');SMW.width=Math.round(SW/2);SMW.height=Math.round(SH/2);
+  var c=SMW.getContext('2d'),w=SW,h=SH;c.scale(.5,.5);
+  c.save();c.translate(w/2,h/2);c.rotate(-0.4);
+  var L=Math.hypot(w,h);
+  for(var i=0;i<190;i++){
+    var x=rnd(-L*.55,L*.55),y=(Math.random()+Math.random()+Math.random()-1.5)*h*0.14;
+    var r=rnd(24,120)*(0.65+0.7*Math.random()),col=Math.random()<.55?'255,232,198':'186,212,255';
+    var g=c.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,'rgba('+col+','+rnd(.014,.055).toFixed(3)+')');
+    g.addColorStop(1,'rgba('+col+',0)');
+    c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,6.2832);c.fill();
+  }
+  c.restore();
+}
+function build(){
+  var n=Math.round(Math.min(760,Math.max(420,SW*SH/1900)));
+  SST=[];
+  for(var i=0;i<n;i++){
+    var u=Math.random();
+    var t=u<0.56?rnd(2600,3800):u<0.78?rnd(3800,5200):u<0.89?rnd(5200,6000):u<0.955?rnd(6000,7500):u<0.988?rnd(7500,10000):rnd(10000,21000);
+    var c=bb(t),mr=0.4,mag=Math.pow(Math.random(),2.7);
+    var layer=Math.random()<0.44?0:(Math.random()<0.74?1:2);
+    SST.push({
+      x:rnd(0,1),y:rnd(0,1),b:mag,layer:layer,
+      size:(0.42+2.05*mag)*(0.78+layer*0.14),
+      a:0.36+0.6*mag,
+      rgb:[(c[0]*mr+1-mr)*255,(c[1]*mr+1-mr)*255,(c[2]*mr+1-mr)*255],
+      spr:Math.max(0,Math.min(SPN-1,Math.round((t-2600)/(19000/(SPN-1))))),
+      f1:rnd(.5,1.6),f2:rnd(1.7,3.6),p:rnd(0,6.28)
+    });
+  }
+}
+function resize(){
+  SD=Math.min(window.devicePixelRatio||1,2);SW=window.innerWidth;SH=window.innerHeight;
+  skyC.width=Math.round(SW*SD);skyC.height=Math.round(SH*SD);
+  sc.setTransform(SD,0,0,SD,0,0);
+  milky();build();
+}
+function draw(t){
+  sc.clearRect(0,0,SW,SH);sc.save();
+  sc.globalCompositeOperation='lighter';
+  if(SMW){sc.globalAlpha=0.62;sc.drawImage(SMW,0,0,SW,SH);}
+  var sec=t*0.006;
+  for(var i=0;i<SST.length;i++){
+    var s=SST[i];
+    var a2=sec*(0.72+s.layer*0.2),ca=Math.cos(a2),sa=Math.sin(a2);
+    var ox=(s.x-0.5)*SW,oy=(s.y-0.5)*SH;
+    var X=SW/2+ox*ca-oy*sa,Y=SH/2+ox*sa+oy*ca;
+    var tw=(0.80+0.20*Math.sin(t*1.9*s.f1+s.p))*(0.95+0.05*Math.sin(t*2.7*s.f2+s.p));
+    var al=s.a*tw;if(al<=0.02)continue;
+    var R=s.rgb[0]|0,G=s.rgb[1]|0,B=s.rgb[2]|0;
+    if(s.b>0.70){
+      var rr=2.0+s.b*4.0;sc.globalAlpha=Math.min(1,al*1.2);
+      sc.drawImage(SPR[s.spr],X-rr,Y-rr,rr*2,rr*2);
+      if(s.b>0.93){
+        var L=5+s.b*12;
+        sc.globalAlpha=1;sc.strokeStyle='rgba('+R+','+G+','+B+','+(al*0.2).toFixed(3)+')';sc.lineWidth=0.7;
+        sc.beginPath();sc.moveTo(X-L,Y);sc.lineTo(X+L,Y);sc.moveTo(X,Y-L);sc.lineTo(X,Y+L);sc.stroke();
+      }
+      sc.globalAlpha=1;
+    }else{
+      sc.globalAlpha=1;sc.fillStyle='rgba('+R+','+G+','+B+','+al.toFixed(3)+')';
+      sc.beginPath();sc.arc(X,Y,s.size*0.58+0.22,0,6.2832);sc.fill();
+    }
+  }
+  sc.restore();
+}
+sprites();resize();
+window.addEventListener('resize',resize);
+(function loop(now){draw(now/1000);requestAnimationFrame(loop);})(0);
+
+/* ---------- 卡片立体反馈 ---------- */
+var card=d.querySelector('.card');
+if(card&&!reduce){
+  card.addEventListener('pointermove',function(e){
+    var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    card.style.setProperty('--rx',((0.5-y)*7).toFixed(2)+'deg');
+    card.style.setProperty('--ry',((x-0.5)*9).toFixed(2)+'deg');
+    card.style.setProperty('--gx',(x*100).toFixed(1)+'%');
+    card.style.setProperty('--gy',(y*100).toFixed(1)+'%');
+    card.style.setProperty('--gl','1');
+  },{passive:true});
+  card.addEventListener('pointerleave',function(){
+    card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg');card.style.setProperty('--gl','0');
+  });
+}
+
+if(!reduce){
+  var h1=d.querySelector('h1'),c2=d.querySelector('.card');
+  if(h1){h1.style.animation='ix-in .9s cubic-bezier(.22,.8,.24,1) both .02s';}
+  if(c2){c2.style.animation='ix-in .9s cubic-bezier(.22,.8,.24,1) both .22s';}
+}
+})();
+
+</script>
+</body>
+</html>

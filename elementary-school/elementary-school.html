@@ -2149,8 +2149,8 @@ GENY12.biaodian=function(){
 };
 GENY12.gushi=function(){
  var p=pick(POEMS),k=rndInt(0,3),li,r,e,rr;
- if(k===0){li=rndInt(1,3);r=mkOpts(p.l[li],POEMS.filter(function(x){return x.t!==p.t;}).map(function(x){return x.l[rndInt(1,3)];}));
-  return Q('古诗《'+p.t+'》：「'+p.l[0]+'，（{{0}}）。」选出下一句',[[r[1]]],'《'+p.t+'》是'+p.d+'·'+p.a+'的作品。',p.l[0]+'，'+p.l[li],'',[r[0]]);}
+ if(k===0){r=mkOpts(p.l[1],POEMS.filter(function(x){return x.t!==p.t;}).map(function(x){return x.l[rndInt(1,3)];}));
+  return Q('古诗《'+p.t+'》：「'+p.l[0]+'，（{{0}}）。」选出下一句',[[r[1]]],'《'+p.t+'》是'+p.d+'·'+p.a+'的作品。',p.l[0]+'，'+p.l[1],'',[r[0]]);}
  if(k===1){r=mkOpts(p.a,POEMS.filter(function(x){return x.t!==p.t&&x.a!==p.a;}).map(function(x){return x.a;}));
   return Q('古诗《'+p.t+'》的作者是？（{{0}}）',[[r[1]]],'这首诗是'+p.d+'的'+p.a+'写的。','《'+p.t+'》——'+p.d+'·'+p.a,'',[r[0]]);}
  if(k===2){if(p.s<0)p=pick(POEMS.filter(function(x){return x.s>=0;}));
@@ -2689,8 +2689,8 @@ GENY34.xiuci=function(){
 /* 情景式古诗：[诗题, 情景描述]，对应试卷网「情景式经典填空」 */
 GENY34.gushi=function(){
  var p=pick(POEMS34),k=rndInt(0,7),r,li=rndInt(1,3),others=POEMS34.filter(function(x){return x[0]!==p[0];});
- if(k===0){r=mkOpts(p[3][li],others.map(function(x){return x[3][rndInt(1,3)];}));
-  return Q('古诗《'+p[0]+'》：「'+p[3][0]+'」（{{0}}）选出下一句',[[r[1]]],'背诵时按诗意连起来记。','下一句是「'+p[3][li]+'」','',[r[0]]);}
+ if(k===0){r=mkOpts(p[3][1],others.map(function(x){return x[3][rndInt(1,3)];}));
+  return Q('古诗《'+p[0]+'》：「'+p[3][0]+'」（{{0}}）选出下一句',[[r[1]]],'背诵时按诗意连起来记。','下一句是「'+p[3][1]+'」','',[r[0]]);}
  if(k===1){r=mkOpts(p[2],others.map(function(x){return x[2];}));
   return Q('古诗《'+p[0]+'》的作者是？（{{0}}）',[[r[1]]],'记牢作者和朝代。','作者是'+p[1]+'的'+p[2],'',[r[0]]);}
  if(k===2){r=mkOpts(p[3][li-1],others.map(function(x){return x[3][rndInt(1,3)];}));
@@ -2702,9 +2702,9 @@ GENY34.gushi=function(){
   return Q('古诗《'+p[0]+'》的第 '+(si+1)+' 句是？（{{0}}）',[[r[1]]],'整首诗按顺序背。','第 '+(si+1)+' 句是「'+p[3][si]+'」','',[r[0]]);}
  if(k===6){var si=rndInt(1,3);r=mkOpts(p[3][si],others.map(function(x){return x[3][rndInt(1,3)];}));
   return Q('古诗词《'+p[0]+'》的第 '+(si+1)+' 句是？（{{0}}）',[[r[1]]],'整首诗按顺序背诵。','第 '+(si+1)+' 句是「'+p[3][si]+'」','',[r[0]]);}
- if(k===7){var scp=pick(SCE34);p=POEMS34.filter(function(x){return x[0]===scp[0];})[0];others=POEMS34.filter(function(x){return x[0]!==p[0];});li=rndInt(1,3);
-  r=mkOpts(p[3][li],others.map(function(x){return x[3][rndInt(1,3)];}));
-  return Q('情景式填空：'+scp[1]+'。你会吟诵《'+p[0]+'》：「'+p[3][0]+'＿＿＿＿」（{{0}}）',[[r[1]]],'把情景和诗意连起来记。','下一句是「'+p[3][li]+'」','',[r[0]]);}
+ if(k===7){var scp=pick(SCE34);p=POEMS34.filter(function(x){return x[0]===scp[0];})[0];others=POEMS34.filter(function(x){return x[0]!==p[0];});
+  r=mkOpts(p[3][1],others.map(function(x){return x[3][rndInt(1,3)];}));
+  return Q('情景式填空：'+scp[1]+'。你会吟诵《'+p[0]+'》：「'+p[3][0]+'＿＿＿＿」（{{0}}）',[[r[1]]],'把情景和诗意连起来记。','下一句是「'+p[3][1]+'」','',[r[0]]);}
  var w=pick(others),ok2=(rndInt(0,1)===0);
  if(ok2)return TQ('「'+p[3][rndInt(1,3)]+'」出自《'+p[0]+'》',true,'诗句和篇目要对应','正确，这句出自《'+p[0]+'》');
  return TQ('「'+p[3][rndInt(1,3)]+'」出自《'+w[0]+'》',false,'诗句和篇目要对应','这句出自《'+p[0]+'》，不是《'+w[0]+'》');
@@ -3112,24 +3112,24 @@ GENY56.xiuci=function(){
   return Q('修辞辨析：「'+e[0]+'」用了什么修辞？（{{0}}）',[[r[1]]],'设问自问自答，反问只问不答。','这句用了「'+e[1]+'」','',[r[0]]);}
  var isTrue=(rndInt(0,1)===0);
  if(isTrue)return TQ('「'+e[0]+'」是'+e[1],true,'对照修辞的特点判断','它确实用了'+e[1]+'的写法');
- var wrongMs=['打比方（比喻）','反问','设问（自问自答）','对偶','夸张','拟人'].filter(function(x){return x!==e[1];});
+ var wrongMs=['比喻','反问','设问','对偶','夸张','拟人'].filter(function(x){return x!==e[1];});
  return TQ('「'+e[0]+'」是'+pick(wrongMs),false,'对照修辞的特点判断','这句用的是'+e[1]);
 };
 /* 情景式古诗词：[诗题, 情景描述] */
 GENY56.gushi=function(){
  var p=pick(POEMS56),k=rndInt(0,7),r,li=rndInt(1,3),others=POEMS56.filter(function(x){return x[0]!==p[0];});
- if(k===0){r=mkOpts(p[3][li],others.map(function(x){return x[3][rndInt(1,3)];}));
-  return Q('古诗词《'+p[0]+'》：「'+p[3][0]+'」（{{0}}）选出下一句',[[r[1]]],'背诵时按诗意连起来记。','下一句是「'+p[3][li]+'」','',[r[0]]);}
+ if(k===0){r=mkOpts(p[3][1],others.map(function(x){return x[3][rndInt(1,3)];}));
+  return Q('古诗词《'+p[0]+'》：「'+p[3][0]+'」（{{0}}）选出下一句',[[r[1]]],'背诵时按诗意连起来记。','下一句是「'+p[3][1]+'」','',[r[0]]);}
  if(k===1){r=mkOpts(p[2],others.map(function(x){return x[2];}));
   return Q('古诗词《'+p[0]+'》的作者是？（{{0}}）',[[r[1]]],'记牢作者和朝代。','作者是'+p[1]+'的'+p[2],'',[r[0]]);}
  if(k===2){r=mkOpts(p[4],others.map(function(x){return x[4];}));
   return Q('古诗词《'+p[0]+'》表达的主题是？（{{0}}）',[[r[1]]],'第三学段要体味作品的内容和情感。','主题是：'+p[4],'',[r[0]]);}
- if(k===3){r=mkOpts(p[3][li],others.map(function(x){return x[3][rndInt(1,3)];}));
-  return Q('名句运用：想表达「'+p[4]+'」的意境，可以引用《'+p[0]+'》中的（{{0}}）',[[r[1]]],'名句与诗意对应。','可引用「'+p[3][li]+'」','',[r[0]]);}
+ if(k===3){r=mkOpts(p[3][1],others.map(function(x){return x[3][rndInt(1,3)];}));
+  return Q('名句运用：想表达「'+p[4]+'」的意境，可以引用《'+p[0]+'》中的（{{0}}）',[[r[1]]],'名句与诗意对应。','可引用「'+p[3][1]+'」','',[r[0]]);}
  if(k===4)return TQ('《'+p[0]+'》的作者是'+p[1]+'代的'+p[2],true,'作者和朝代要记牢','《'+p[0]+'》——'+p[1]+'·'+p[2]);
- if(k===7){var scp=pick(SCE56);p=POEMS56.filter(function(x){return x[0]===scp[0];})[0];others=POEMS56.filter(function(x){return x[0]!==p[0];});li=rndInt(1,3);
-  r=mkOpts(p[3][li],others.map(function(x){return x[3][rndInt(1,3)];}));
-  return Q('情景式填空：'+scp[1]+'。你会吟诵《'+p[0]+'》：「'+p[3][0]+'＿＿＿＿」（{{0}}）',[[r[1]]],'把情景和诗意连起来记。','下一句是「'+p[3][li]+'」','',[r[0]]);}
+ if(k===7){var scp=pick(SCE56);p=POEMS56.filter(function(x){return x[0]===scp[0];})[0];others=POEMS56.filter(function(x){return x[0]!==p[0];});
+  r=mkOpts(p[3][1],others.map(function(x){return x[3][rndInt(1,3)];}));
+  return Q('情景式填空：'+scp[1]+'。你会吟诵《'+p[0]+'》：「'+p[3][0]+'＿＿＿＿」（{{0}}）',[[r[1]]],'把情景和诗意连起来记。','下一句是「'+p[3][1]+'」','',[r[0]]);}
  var w=pick(others),ok2=(rndInt(0,1)===0);
  if(ok2)return TQ('「'+p[3][rndInt(1,3)]+'」出自《'+p[0]+'》',true,'诗句和篇目要对应','正确，这句出自《'+p[0]+'》');
  return TQ('「'+p[3][rndInt(1,3)]+'」出自《'+w[0]+'》',false,'诗句和篇目要对应','这句出自《'+p[0]+'》，不是《'+w[0]+'》');
@@ -4459,7 +4459,7 @@ var GEN34={
     var idx=rndInt(0,2),tmp=arr[idx];arr[idx]=arr[0];arr[0]=tmp;
     return Q('读作“'+readNum(n)+'”的数是 {{0}}。',[[idx]],'一位一位地读，中间的 0 只读一个零。','正确答案是 '+n,'',[arr.map(String)]);
   }
-  if(k===3)return Q('由 '+q+' 个千和其余各位组成的数 '+n+'，省略万位后面的尾数约是 {{0}} 万。',[[Math.round(n/1000)]],'看千位上的数四舍五入。',n+' ≈ '+(Math.round(n/1000))+' 万');
+  if(k===3)return Q('由 '+q+' 个千和其余各位组成的数 '+n+'，省略千位后面的尾数约是 {{0}} 千。',[[Math.round(n/1000)]],'看百位上的数四舍五入。',n+' ≈ '+(Math.round(n/1000)*1000)+'（'+Math.round(n/1000)+' 千）');
   return Q('读作“'+readNum(n)+'”的数，千位上是 {{0}}。',[[q]],'从右数第四位是千位。',readNum(n)+' 的千位是 '+q);
  },
  mult1:function(){
@@ -4720,7 +4720,7 @@ var GEN56={
  lineg:function(){
   var k=rndInt(0,4);
   if(k===0)return Q('要清楚地看出一周气温的增减变化，应选用 {{0}} 统计图。',[[0]],'折线统计图最擅长表示变化趋势。','折线统计图','',[['折线','条形','扇形']]);
-  if(k===1){var a=rndInt(10,25),st=rndInt(2,5),day=rndInt(2,5);return Q('周一气温 '+a+'℃，之后每天上升 '+st+'℃，周四气温是 {{0}}℃。',[[a+st*(day-1)]],'周一是第 1 天，到周四上升了 '+(day-1)+' 次。','周四 = '+a+' + '+st+' × '+(day-1)+' = '+(a+st*(day-1))+'（℃）');}
+  if(k===1){var a=rndInt(10,25),st=rndInt(2,5);return Q('周一气温 '+a+'℃，之后每天上升 '+st+'℃，周四气温是 {{0}}℃。',[[a+st*3]],'周一是第 1 天，到周四上升了 3 次。','周四 = '+a+' + '+st+' × 3 = '+(a+st*3)+'（℃）');}
   if(k===2){var b=rndInt(20,35),st2=rndInt(1,4);return Q('水箱里有 '+b+' 升水，每天用掉 '+st2+' 升，三天后还剩 {{0}} 升。',[[b-st2*3]],'三天一共用去 '+st2*3+' 升。',b+' − '+st2+' × 3 = '+(b-st2*3)+'（升）');}
   if(k===3){var a3=rndInt(12,25),b3=rndInt(a3+2,32);return Q('折线统计图中周一 '+a3+'℃、周二 '+b3+'℃，两天相差 {{0}}℃。',[[b3-a3]],'用大数减小数。',b3+' − '+a3+' = '+(b3-a3)+'（℃）');}
   var a5=rndInt(10,20),st5=rndInt(2,5);return Q('气温每周上升 '+st5+'℃，第一周 '+a5+'℃，第四周是 {{0}}℃。',[[a5+st5*3]],'第四周比第一周多了 3 个上升量。',a5+' + '+st5+' × 3 = '+(a5+st5*3)+'（℃）');
@@ -4738,7 +4738,7 @@ var GEN56={
   var k=rndInt(0,3),x=rndInt(1,15),y=rndInt(1,12);
   if(k===0)return Q('第 '+x+' 列、第 '+y+' 行的位置，用数对表示是（{{0}}，{{1}}）。',[[x],[y]],'数对先写列，再写行。','数对是 ('+x+', '+y+')');
   if(k===1)return Q('数对 ('+x+', '+y+') 表示第 {{0}} 列、第 {{1}} 行。',[[x],[y]],'数对里第一个数是列，第二个数是行。','第 '+x+' 列、第 '+y+' 行');
-  if(k===2){var x2=Math.min(x+2,10);return Q('数对 ('+x+', '+y+') 向右平移 2 列后是（{{0}}，'+y+'）。',[[x2]],'列数加 2，行数不变。','列：'+x+' + 2 = '+x2+'，行仍是 '+y);}
+  if(k===2){var x2=x+2;return Q('数对 ('+x+', '+y+') 向右平移 2 列后是（{{0}}，'+y+'）。',[[x2]],'列数加 2，行数不变。','列：'+x+' + 2 = '+x2+'，行仍是 '+y);}
   return Q('数对 ('+x+', '+y+') 和 ('+x+', '+Math.min(y+1,8)+') 在同一 {{0}}。',[[0]],'第一个数相同就是同一列。','在同一列','',[['列','行','行和列']]);
  },
  papp:function(){
@@ -4816,7 +4816,7 @@ function jfRev(){
   var pool=JF34.filter(function(x){return x[1]!==syn;}).map(function(x){return x[1];});
   r=mkOpts(syn,pool.slice(0,20));
   return Q('「'+p[0]+'」的近义词是？（{{0}}）',[[r[1]]],'意思相近的词是近义词。','「'+p[0]+'」的近义词是「'+syn+'」','',[r[0]]);}
- var q=pick(JF34),r2=mkOpts(q[0]+'和'+q[2],JF34.filter(function(x){return x!==q;}).map(function(x){return x[0]+'和'+x[2];}));
+ var q=pick(JF34),r2=mkOpts(q[0]+'和'+q[2],JF34.filter(function(x){return x!==q;}).map(function(x){return x[0]+'和'+x[1];}));
  return Q('下面哪一组是反义词？（{{0}}）',[[r2[1]]],'意思相反的才是反义词。','「'+q[0]+'」和「'+q[2]+'」是反义词','',[r2[0]]);
 }
 var _jf34=GENY34.jincifan;GENY34.jincifan=function(){return rndInt(0,1)===0?jfRev():_jf34();};

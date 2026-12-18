@@ -1881,7 +1881,7 @@ var DEMOSY12=[
  svg:function(s){
   var c=s.c,e=LIANGC_DEMO[c],out='',LC_IMG=['mao','hua','yu','shu','shan','xing'];
   out+=R(195,36,210,210,18,'fill="rgba(255,255,255,.92)" stroke="rgba(170,200,255,.6)" stroke-width="3"');
-  out+='<image href="img/lc-'+LC_IMG[c]+'.png" x="200" y="41" width="200" height="200" preserveAspectRatio="xMidYMid meet"/>';
+  out+='<image href="img/lc-'+LC_IMG[c]+'.webp" x="200" y="41" width="200" height="200" preserveAspectRatio="xMidYMid meet"/>';
   out+=T(300,296,'一'+e[1]+e[0],38,'#fff');
   out+=T(300,346,'「'+e[1]+'」'+e[2].split('：')[1],15,'#aab7ea');
   return S(600,400,out);
@@ -1958,7 +1958,7 @@ var DEMOSY12=[
  onCtl:function(st,k){if(k==='se'||k==='li'){var p=SEASON_POEM[st.se];speak(p.l[st.li]);}},
  svg:function(s){
   var p=SEASON_POEM[s.se],out='',i,sc=s.se;
-  var GIMG=['img/gm-spring.png','img/gm-summer.png','img/gm-autumn.png','img/gm-winter.png'];
+  var GIMG=['img/gm-spring.webp','img/gm-summer.webp','img/gm-autumn.webp','img/gm-winter.webp'];
   out+=R(70,86,234,180,12,'fill="rgba(255,255,255,.92)" stroke="rgba(255,230,140,.6)" stroke-width="2.5"');
   out+='<image href="'+GIMG[sc]+'" x="76" y="92" width="222" height="168" preserveAspectRatio="xMidYMid meet"/>';
   for(i=0;i<4;i++){
@@ -2020,7 +2020,7 @@ var DEMOSY12=[
  onCtl:function(st,k){if(k==='c')speak(LIMAO[LM_IDX[st.c]][1]);},
  svg:function(s){
   var e=LIMAO[LM_IDX[s.c]],out='',i;
-  var IMG=['img/lm-teacher.png','img/lm-thanks.png','img/lm-sorry.png','img/lm-gift.png','img/lm-bye.png'];
+  var IMG=['img/lm-teacher.webp','img/lm-thanks.webp','img/lm-sorry.webp','img/lm-gift.webp','img/lm-bye.webp'];
   out+=R(150,14,300,226,16,'fill="rgba(255,255,255,.92)" stroke="rgba(170,255,190,.6)" stroke-width="3"');
   out+='<image href="'+IMG[s.c]+'" x="155" y="19" width="290" height="216" preserveAspectRatio="xMidYMid meet"/>';
   out+=R(80,254,440,76,14,'fill="rgba(170,255,190,.1)" stroke="#96ffaa" stroke-width="2.5"');
@@ -2037,7 +2037,7 @@ var DEMOSY12=[
  onCtl:function(st,k){if(k==='c')speak(KANTU_DEMO[st.c][3]);},
  svg:function(s){
   var c=s.c,out='',e=KANTU_DEMO[c];
-  var IMG=['img/kantu-bird.png','img/kantu-fish.png','img/kantu-read.png','img/kantu-bee.png'];
+  var IMG=['img/kantu-bird.webp','img/kantu-fish.webp','img/kantu-read.webp','img/kantu-bee.webp'];
   out+='<image href="'+IMG[c]+'" x="90" y="16" width="420" height="280" preserveAspectRatio="xMidYMid meet"/>';
   var chips=[['谁',e[0],150],['在哪里',e[1],300],['干什么',e[2],450]];
   for(var i=0;i<3;i++)out+=R(chips[i][2]-64,306,128,42,10,'fill="rgba(255,190,140,.12)" stroke="#ffbe8c" stroke-width="2"')+T(chips[i][2],332,chips[i][0]+'：'+chips[i][1],15,'#ffbe8c');
@@ -3267,7 +3267,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-d-shangxue"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd-shangxue.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-shangxue)"/>';
+  o+='<image href="img/dd-shangxue.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-shangxue)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3284,7 +3284,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-d-guoqi"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd-guoqi.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-guoqi)"/>';
+  o+='<image href="img/dd-guoqi.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-guoqi)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3301,7 +3301,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-d-laoshi"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd-laoshi.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-laoshi)"/>';
+  o+='<image href="img/dd-laoshi.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-laoshi)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3318,7 +3318,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-d-pengyou"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd-pengyou.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-pengyou)"/>';
+  o+='<image href="img/dd-pengyou.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-pengyou)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3335,7 +3335,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-d-shangke"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd-shangke.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-shangke)"/>';
+  o+='<image href="img/dd-shangke.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-shangke)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3352,7 +3352,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-d-zuoxi"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd-zuoxi.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-zuoxi)"/>';
+  o+='<image href="img/dd-zuoxi.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-zuoxi)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3369,7 +3369,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-d-chifan"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd-chifan.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-chifan)"/>';
+  o+='<image href="img/dd-chifan.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-chifan)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3386,7 +3386,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-d-limao"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd-limao.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-limao)"/>';
+  o+='<image href="img/dd-limao.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-limao)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3403,7 +3403,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-d-paidui"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd-paidui.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-paidui)"/>';
+  o+='<image href="img/dd-paidui.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-paidui)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3420,7 +3420,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-d-gongwu"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd-gongwu.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-gongwu)"/>';
+  o+='<image href="img/dd-gongwu.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-gongwu)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3437,7 +3437,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-d-jiating"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd-jiating.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-jiating)"/>';
+  o+='<image href="img/dd-jiating.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-jiating)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3454,7 +3454,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-d-jiawu"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd-jiawu.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-jiawu)"/>';
+  o+='<image href="img/dd-jiawu.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-jiawu)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3471,7 +3471,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-d-shaoxian"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd-shaoxian.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-shaoxian)"/>';
+  o+='<image href="img/dd-shaoxian.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-shaoxian)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3488,7 +3488,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-d-wenming"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd-wenming.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-wenming)"/>';
+  o+='<image href="img/dd-wenming.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-d-wenming)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3507,7 +3507,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd3--xuexi"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd3-xuexi.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--xuexi)"/>';
+  o+='<image href="img/dd3-xuexi.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--xuexi)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3524,7 +3524,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd3--fangfa"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd3-fangfa.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--fangfa)"/>';
+  o+='<image href="img/dd3-fangfa.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--fangfa)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3541,7 +3541,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd3--kexue"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd3-kexue.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--kexue)"/>';
+  o+='<image href="img/dd3-kexue.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--kexue)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3558,7 +3558,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd3--laoshi2"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd3-laoshi2.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--laoshi2)"/>';
+  o+='<image href="img/dd3-laoshi2.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--laoshi2)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3575,7 +3575,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd3--tongban"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd3-tongban.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--tongban)"/>';
+  o+='<image href="img/dd3-tongban.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--tongban)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3592,7 +3592,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd3--xuexiao"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd3-xuexiao.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--xuexiao)"/>';
+  o+='<image href="img/dd3-xuexiao.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--xuexiao)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3609,7 +3609,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd3--wenming2"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd3-wenming2.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--wenming2)"/>';
+  o+='<image href="img/dd3-wenming2.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--wenming2)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3626,7 +3626,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd3--rexin"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd3-rexin.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--rexin)"/>';
+  o+='<image href="img/dd3-rexin.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--rexin)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3643,7 +3643,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd3--guize"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd3-guize.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--guize)"/>';
+  o+='<image href="img/dd3-guize.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--guize)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3660,7 +3660,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd3--anquan"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd3-anquan.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--anquan)"/>';
+  o+='<image href="img/dd3-anquan.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--anquan)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3677,7 +3677,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd3--shengming"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd3-shengming.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--shengming)"/>';
+  o+='<image href="img/dd3-shengming.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--shengming)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3694,7 +3694,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd3--jiating2"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd3-jiating2.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--jiating2)"/>';
+  o+='<image href="img/dd3-jiating2.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--jiating2)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3711,7 +3711,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd3--chengxin"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd3-chengxin.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--chengxin)"/>';
+  o+='<image href="img/dd3-chengxin.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--chengxin)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3728,7 +3728,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd3--ditan"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd3-ditan.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--ditan)"/>';
+  o+='<image href="img/dd3-ditan.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd3--ditan)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3747,7 +3747,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd5--dangshi"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd5-dangshi.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--dangshi)"/>';
+  o+='<image href="img/dd5-dangshi.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--dangshi)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3764,7 +3764,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd5--kangri"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd5-kangri.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--kangri)"/>';
+  o+='<image href="img/dd5-kangri.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--kangri)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3781,7 +3781,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd5--zhanqi"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd5-zhanqi.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--zhanqi)"/>';
+  o+='<image href="img/dd5-zhanqi.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--zhanqi)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3798,7 +3798,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd5--gaige"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd5-gaige.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--gaige)"/>';
+  o+='<image href="img/dd5-gaige.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--gaige)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3815,7 +3815,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd5--xindai"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd5-xindai.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--xindai)"/>';
+  o+='<image href="img/dd5-xindai.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--xindai)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3832,7 +3832,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd5--hexin"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd5-hexin.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--hexin)"/>';
+  o+='<image href="img/dd5-hexin.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--hexin)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3849,7 +3849,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd5--jundui"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd5-jundui.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--jundui)"/>';
+  o+='<image href="img/dd5-jundui.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--jundui)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3866,7 +3866,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd5--yingxiong"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd5-yingxiong.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--yingxiong)"/>';
+  o+='<image href="img/dd5-yingxiong.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--yingxiong)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3883,7 +3883,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd5--falv"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd5-falv.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--falv)"/>';
+  o+='<image href="img/dd5-falv.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--falv)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3900,7 +3900,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd5--xianfa"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd5-xianfa.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--xianfa)"/>';
+  o+='<image href="img/dd5-xianfa.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--xianfa)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3917,7 +3917,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd5--gongmin"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd5-gongmin.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--gongmin)"/>';
+  o+='<image href="img/dd5-gongmin.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--gongmin)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3934,7 +3934,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd5--weicheng"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd5-weicheng.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--weicheng)"/>';
+  o+='<image href="img/dd5-weicheng.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--weicheng)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3951,7 +3951,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd5--chengxin"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd5-chengxin.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--chengxin)"/>';
+  o+='<image href="img/dd5-chengxin.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--chengxin)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);
@@ -3968,7 +3968,7 @@ function illu3d(sym,rgb,c){
   var k=Math.max(0,Math.min(2,s.i|0)),c=this.col,rgb='rgb('+c[0]+','+c[1]+','+c[2]+')',o='';
   o+='<defs><clipPath id="cp-dd5--yanjiu"><rect x="36" y="30" width="528" height="264" rx="14"/></clipPath></defs>';
   o+=R(24,18,552,366,20,'fill="rgba(10,15,48,.35)" stroke="'+rgb+'" stroke-width="2.5"');
-  o+='<image href="img/dd5-yanjiu.png" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--yanjiu)"/>';
+  o+='<image href="img/dd5-yanjiu.webp" x="36" y="30" width="528" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-dd5--yanjiu)"/>';
   o+=T(300,318,this.dots[k],18,'#fff');
   var desc=this.brief[k],line='',ys=[],per=36;
   for(var j=0;j<desc.length;j++){line+=desc[j];if(line.length>=per){ys.push(line);line='';}}if(line)ys.push(line);

@@ -619,18 +619,18 @@ var GS_USE=[
 ];
 var LM_IDX=[0,1,2,9,4];
 var KT_IMG={
-'小鸟|天上|飞':'img/kantu-bird.png','小鸟|树枝上|唱歌':'img/kantu-bird2.png','小鸟|电线上|休息':'img/kantu-bird3.png',
-'小鱼|河里|游':'img/kantu-fish.png','小鱼|水里|吐泡泡':'img/kantu-fish2.png',
-'小朋友|教室里|读书':'img/kantu-read.png','小朋友|草地上|跑步':'img/kantu-kid2.png','小朋友|公园里|放风筝':'img/kantu-kid3.png',
-'小猫|沙发上|睡觉':'img/kantu-cat1.png','小猫|院子里|玩球':'img/kantu-cat2.png',
-'蜜蜂|花丛中|采蜜':'img/kantu-bee.png',
-'爸爸|书房里|看报':'img/kantu-dad1.png','爸爸|厨房里|做饭':'img/kantu-dad2.png',
-'小鸭|河里|游泳':'img/kantu-duck1.png','小鸭|池塘里|戏水':'img/kantu-duck2.png',
-'妈妈|厨房里|做饭':'img/kantu-mom1.png',
-'爷爷|公园里|练拳':'img/kantu-ye1.png','爷爷|大树下|下棋':'img/kantu-ye2.png',
-'小兔|草地上|吃萝卜':'img/kantu-rabbit1.png','小兔|山坡上|跳':'img/kantu-rabbit2.png',
-'青蛙|荷叶上|唱歌':'img/kantu-frog1.png','青蛙|池塘里|游泳':'img/kantu-frog2.png',
-'弟弟|操场上|踢球':'img/kantu-bro1.png','弟弟|客厅里|搭积木':'img/kantu-bro2.png'};
+'小鸟|天上|飞':'img/kantu-bird.webp','小鸟|树枝上|唱歌':'img/kantu-bird2.webp','小鸟|电线上|休息':'img/kantu-bird3.webp',
+'小鱼|河里|游':'img/kantu-fish.webp','小鱼|水里|吐泡泡':'img/kantu-fish2.webp',
+'小朋友|教室里|读书':'img/kantu-read.webp','小朋友|草地上|跑步':'img/kantu-kid2.webp','小朋友|公园里|放风筝':'img/kantu-kid3.webp',
+'小猫|沙发上|睡觉':'img/kantu-cat1.webp','小猫|院子里|玩球':'img/kantu-cat2.webp',
+'蜜蜂|花丛中|采蜜':'img/kantu-bee.webp',
+'爸爸|书房里|看报':'img/kantu-dad1.webp','爸爸|厨房里|做饭':'img/kantu-dad2.webp',
+'小鸭|河里|游泳':'img/kantu-duck1.webp','小鸭|池塘里|戏水':'img/kantu-duck2.webp',
+'妈妈|厨房里|做饭':'img/kantu-mom1.webp',
+'爷爷|公园里|练拳':'img/kantu-ye1.webp','爷爷|大树下|下棋':'img/kantu-ye2.webp',
+'小兔|草地上|吃萝卜':'img/kantu-rabbit1.webp','小兔|山坡上|跳':'img/kantu-rabbit2.webp',
+'青蛙|荷叶上|唱歌':'img/kantu-frog1.webp','青蛙|池塘里|游泳':'img/kantu-frog2.webp',
+'弟弟|操场上|踢球':'img/kantu-bro1.webp','弟弟|客厅里|搭积木':'img/kantu-bro2.webp'};
 var MYA=[
 ['己所不欲，','勿施于人。','孔子'],['与朋友交，','言而有信。','子夏'],
 ['三人行，','必有我师焉。','孔子'],['敏而好学，','不耻下问。','孔子'],

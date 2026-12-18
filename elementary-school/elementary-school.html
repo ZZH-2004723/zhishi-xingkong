@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>知识星空-小学课程互动学习平台</title>
 <meta name="robots" content="noindex">
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 <style>
 :root{
   --ink:#f4f7ff;--muted:#a9b6ea;--gold:#ffd666;--cyan:#78dcff;--pink:#ff8cc8;--green:#96ffaa;--violet:#8f7bff;
@@ -124,6 +123,7 @@ main{position:relative;z-index:10;height:100%;perspective:1400px}
 .subj-ico{width:54px;height:54px;display:block;margin:0 auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
 #subjGrid .g-name{font-size:15px;letter-spacing:0;line-height:1.3;white-space:nowrap}
 .subj-card .g-sub{font-size:12px}
+.subj-card .g-sub.soon{display:inline-block;margin-top:2px;padding:2px 9px;border:1px solid rgba(255,255,255,.22);border-radius:999px;font-size:11px;color:var(--muted);background:rgba(255,255,255,.06);text-shadow:none}
 .home-wrap.wide{max-width:980px}
 @media (max-width:900px){.subj-grid{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:700px){.subj-grid{grid-template-columns:repeat(3,1fr);gap:10px}.subj-ico{width:44px;height:44px}.subj-card{min-height:96px}#subjGrid .g-name{font-size:13px}}
@@ -718,9 +718,6 @@ main{position:relative;z-index:10;height:100%;perspective:1400px}
 <div id="selftest" hidden></div>
 <noscript><p style="position:fixed;left:16px;bottom:16px;z-index:99">这个课件需要开启 JavaScript 才能使用。</p></noscript>
 
-<script src="bank/data.y12.js"></script>
-<script src="bank/data.y34.js"></script>
-<script src="bank/data.y56.js"></script>
 <script src="bank/judge.g12.js"></script>
 <script src="bank/judge.g34.js"></script>
 <script src="bank/judge.g56.js"></script>
@@ -1690,7 +1687,53 @@ function mkOpts(correct,pool,n){var arr=[correct],t=0;n=n||4;
  while(arr.length<n)arr.push(arr.length>1?arr[1]:correct);
  for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=arr[i];arr[i]=arr[j];arr[j]=tmp;}
  return [arr,arr.indexOf(correct)];}
-var TM=QSDATA.TM, PY=QSDATA.PY, POEMS=QSDATA.POEMS, FANYI=QSDATA.FANYI, LIANGCI=QSDATA.LIANGCI, DIECI_AABB=QSDATA.DIECI_AABB, DIECI_ABB=QSDATA.DIECI_ABB, DIECI_ABAC=QSDATA.DIECI_ABAC, JZ=QSDATA.JZ, XS=QSDATA.XS, BD=QSDATA.BD, LIMAO=QSDATA.LIMAO, KT_WHO=QSDATA.KT_WHO, ZIMI=QSDATA.ZIMI, BUSHOU=QSDATA.BUSHOU, BS_CHARS=QSDATA.BS_CHARS, XJ=QSDATA.XJ, STROKES=QSDATA.STROKES, BS_NAMES=QSDATA.BS_NAMES, BISHUN_KEYS=QSDATA.BISHUN_KEYS, PICT=QSDATA.PICT, PICT_DRAW=QSDATA.PICT_DRAW, PYCARDS=QSDATA.PYCARDS, LIANGC_DEMO=QSDATA.LIANGC_DEMO, DIECI_DEMO=QSDATA.DIECI_DEMO, BD_DEMO=QSDATA.BD_DEMO, KANTU_DEMO=QSDATA.KANTU_DEMO, SEASON_POEM=QSDATA.SEASON_POEM, GS_USE=QSDATA.GS_USE, LM_IDX=QSDATA.LM_IDX, KT_IMG=QSDATA.KT_IMG, MYA=QSDATA.MYA, MYA_SCENE=QSDATA.MYA_SCENE, DU34=QSDATA.DU34, JF34=QSDATA.JF34, GC34=QSDATA.GC34, CY34=QSDATA.CY34, GL34=QSDATA.GL34, BJ34=QSDATA.BJ34, JS34=QSDATA.JS34, XC34=QSDATA.XC34, POEMS34=QSDATA.POEMS34, YD34=QSDATA.YD34, CZD34=QSDATA.CZD34, YY34=QSDATA.YY34, BD34=QSDATA.BD34, DU_HOM=QSDATA.DU_HOM, DU_KEYS=QSDATA.DU_KEYS, GC_KEYS=QSDATA.GC_KEYS, GS_KEYS=QSDATA.GS_KEYS, YD_KEYS=QSDATA.YD_KEYS, CZD_KEYS=QSDATA.CZD_KEYS, SCE34=QSDATA.SCE34, BDOPT=QSDATA.BDOPT, DU56=QSDATA.DU56, CY56=QSDATA.CY56, XX56=QSDATA.XX56, GL56=QSDATA.GL56, BJ56=QSDATA.BJ56, JS56=QSDATA.JS56, XC56=QSDATA.XC56, POEMS56=QSDATA.POEMS56, YD56=QSDATA.YD56, WY=QSDATA.WY, MS=QSDATA.MS, SM=QSDATA.SM, RW=QSDATA.RW, BD56=QSDATA.BD56, CZD56=QSDATA.CZD56, DUK=QSDATA.DUK, GSK=QSDATA.GSK, YDK=QSDATA.YDK, WYK=QSDATA.WYK, SCE56=QSDATA.SCE56;
+/* 语文题库按需加载：数据变量延后桥接，进入语文板块/自检时才请求 data.y*.js */
+var TM,PY,POEMS,FANYI,LIANGCI,DIECI_AABB,DIECI_ABB,DIECI_ABAC,JZ,XS,BD,LIMAO,KT_WHO,ZIMI,BUSHOU,BS_CHARS,XJ,STROKES,BS_NAMES,BISHUN_KEYS,PICT,PICT_DRAW,PYCARDS,LIANGC_DEMO,DIECI_DEMO,BD_DEMO,KANTU_DEMO,SEASON_POEM,GS_USE,LM_IDX,KT_IMG,MYA,MYA_SCENE,DU34,JF34,GC34,CY34,GL34,BJ34,JS34,XC34,POEMS34,YD34,CZD34,YY34,BD34,DU_HOM,DU_KEYS,GC_KEYS,GS_KEYS,YD_KEYS,CZD_KEYS,SCE34,BDOPT,DU56,CY56,XX56,GL56,BJ56,JS56,XC56,POEMS56,YD56,WY,MS,SM,RW,BD56,CZD56,DUK,GSK,YDK,WYK,SCE56;
+function hydrateChineseData(){
+  if(window.__qsHydrated)return;
+  var Q=window.QSDATA||{};
+  TM=Q.TM;PY=Q.PY;POEMS=Q.POEMS;FANYI=Q.FANYI;LIANGCI=Q.LIANGCI;DIECI_AABB=Q.DIECI_AABB;DIECI_ABB=Q.DIECI_ABB;DIECI_ABAC=Q.DIECI_ABAC;
+  JZ=Q.JZ;XS=Q.XS;BD=Q.BD;LIMAO=Q.LIMAO;KT_WHO=Q.KT_WHO;ZIMI=Q.ZIMI;BUSHOU=Q.BUSHOU||[];BS_CHARS=Q.BS_CHARS||[];XJ=Q.XJ;
+  STROKES=Q.STROKES||{};BS_NAMES=Q.BS_NAMES||[];BISHUN_KEYS=Q.BISHUN_KEYS;PICT=Q.PICT;PICT_DRAW=Q.PICT_DRAW;PYCARDS=Q.PYCARDS;
+  LIANGC_DEMO=Q.LIANGC_DEMO;DIECI_DEMO=Q.DIECI_DEMO;BD_DEMO=Q.BD_DEMO;KANTU_DEMO=Q.KANTU_DEMO;SEASON_POEM=Q.SEASON_POEM;
+  GS_USE=Q.GS_USE;LM_IDX=Q.LM_IDX;KT_IMG=Q.KT_IMG;MYA=Q.MYA;MYA_SCENE=Q.MYA_SCENE;
+  DU34=Q.DU34;JF34=Q.JF34;GC34=Q.GC34;CY34=Q.CY34;GL34=Q.GL34;BJ34=Q.BJ34;JS34=Q.JS34;XC34=Q.XC34;POEMS34=Q.POEMS34;
+  YD34=Q.YD34;CZD34=Q.CZD34;YY34=Q.YY34;BD34=Q.BD34;DU_HOM=Q.DU_HOM;DU_KEYS=Q.DU_KEYS;GC_KEYS=Q.GC_KEYS;GS_KEYS=Q.GS_KEYS;
+  YD_KEYS=Q.YD_KEYS;CZD_KEYS=Q.CZD_KEYS;SCE34=Q.SCE34;BDOPT=Q.BDOPT;
+  DU56=Q.DU56;CY56=Q.CY56;XX56=Q.XX56;GL56=Q.GL56;BJ56=Q.BJ56;JS56=Q.JS56;XC56=Q.XC56;POEMS56=Q.POEMS56;YD56=Q.YD56;
+  WY=Q.WY;MS=Q.MS;SM=Q.SM;RW=Q.RW;BD56=Q.BD56;CZD56=Q.CZD56;DUK=Q.DUK;GSK=Q.GSK;YDK=Q.YDK;WYK=Q.WYK;SCE56=Q.SCE56;
+  /* 数据清洗原本在模块顶层执行，现随题库加载一并处理 */
+  JF34.splice(JF34.findIndex(function(x){return x[0]===' cool';}),1);
+  ['鼓?','温暖?','平静?','savings'].forEach(function(k){var i=JF34.findIndex(function(x){return x[0]===k;});if(i>=0)JF34.splice(i,1);});
+  GC34.splice(GC34.findIndex(function(x){return x[0]===' hairstyle';}),1);
+  BJ56.splice(BJ56.findIndex(function(x){return x[1]==='-store placeholder-';}),1);
+  JS56.splice(JS56.findIndex(function(x){return x[0].indexOf(' friends ')>=0;}),1);
+  XC56.splice(XC56.findIndex(function(x){return x[0]==='📘';}),1);
+  XC56.splice(XC56.findIndex(function(x){return x[0].indexOf('的白杨树')>=0;}),1);
+  SM.splice(SM.findIndex(function(x){return x[0].indexOf('光明和温暖')>=0;}),1);
+  SM.splice(SM.findIndex(function(x){return x[0].indexOf('不但坚固')>=0;}),1);
+  CZD34.splice(CZD34.findIndex(function(x){return x[0]===' Bale';}),1);
+  [' dam',' zhan',' str',' ve',' quat'].forEach(function(k){var i=CZD34.findIndex(function(x){return x[0]===k;});if(i>=0)CZD34.splice(i,1);});
+  /* 数据净化：清除占位行、英文残留行（首字段无中文或字段含 x 占位的一律剔除） */
+  [JF34,GC34,CZD34,DU34,DU56,BJ34,BJ56,JS34,JS56,GL34,GL56,XC34,XC56,CY34,CY56,YY34,XX56,BD34,BD56,SM,RW,WY].forEach(function(a){
+    for(var i=a.length-1;i>=0;i--){var x=a[i];
+      if(!x||typeof x[0]!=='string'||!/[\u4e00-\u9fa5]/.test(x[0])||x[1]==='x'||x[2]==='x'||x[3]==='x')a.splice(i,1);}
+  });
+  BUSHOU.forEach(function(b){b[2].forEach(function(c){BS_CHARS.push([c,b[0],b[1]]);});});
+  (function(){var seen={};Object.keys(STROKES).forEach(function(k){STROKES[k].forEach(function(s){if(!seen[s[2]]){seen[s[2]]=1;BS_NAMES.push(s[2]);}});});})();
+  window.__qsHydrated=1;
+}
+var CN_LOADING=null;
+function ensureChineseData(){
+  if(window.__qsHydrated)return Promise.resolve();
+  if(!CN_LOADING){
+    CN_LOADING=Promise.all(['bank/data.y12.js','bank/data.y34.js','bank/data.y56.js'].map(function(src){
+      return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});
+    })).then(function(){hydrateChineseData();},function(e){CN_LOADING=null;throw e;});
+  }
+  return CN_LOADING;
+}
+if(window.QSDATA&&window.QSDATA.TM)hydrateChineseData();
 function stripTone(s){return String(s).replace(/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/g,function(c){return TM[c]||c;});}
 /* 常用字音库：[字, 带调拼音, 声母, 韵母, 声调]（一二年级识字表常用字） */
 /* 一二年级必背古诗：[诗名, 作者, 朝代, 季节0-3(-1不限), 四句] */
@@ -1703,10 +1746,8 @@ function stripTone(s){return String(s).replace(/[āáǎàēéěèīíǐìōóǒ�
 /* 看图说话素材：谁 → [在哪里, 干什么] 的合理搭配 */
 /* 字谜：[谜面, 谜底, 提示] */
 /* 部首：[符号, 名称, 例字, 和什么有关] */
-BUSHOU.forEach(function(b){b[2].forEach(function(c){BS_CHARS.push([c,b[0],b[1]]);});});
 /* 形近字：[句子带空, 正确字, 干扰字] */
 /* 笔顺库：[笔画路径(100x100), 相对长度, 笔画名]，按书写顺序 */
-(function(){var seen={};Object.keys(STROKES).forEach(function(k){STROKES[k].forEach(function(s){if(!seen[s[2]]){seen[s[2]]=1;BS_NAMES.push(s[2]);}});});})();
 /* 象形字：[字, 本义] 与手绘图 */
 /* 演示专用素材 */
 /* 古诗运用情境：[情景问题, 正确诗句, 干扰诗句] */
@@ -2198,10 +2239,7 @@ function wpY12(){
 /* ==================== 语文学科（三 · 四年级）==================== */
 /* 多音字：[字, 音1, 词1, 音2, 词2] */
 /* 近义词反义词：[词, 近义, 反义] */
-JF34.splice(JF34.findIndex(function(x){return x[0]===' cool';}),1);
-['鼓?','温暖?','平静?','savings'].forEach(function(k){var i=JF34.findIndex(function(x){return x[0]===k;});if(i>=0)JF34.splice(i,1);});
 /* 词语搭配：[中心词, 搭配, 错误搭配] */
-GC34.splice(GC34.findIndex(function(x){return x[0]===' hairstyle';}),1);
 /* 成语：[成语, 意思, 类别] 类别：AABC/ABCC/数字/寓言/季节 */
 /* 关联词：[句子前半+空, 正确关联词组, 三个干扰] */
 /* 病句：[病句, 病因, 修改后] */
@@ -2211,8 +2249,6 @@ GC34.splice(GC34.findIndex(function(x){return x[0]===' hairstyle';}),1);
 
 /* 阅读理解短文：[题目, 短文, [问题, 答案, 干扰1, 干扰2]×3] */
 /* 查字典：[字, 音序大写, 部首, 除部首笔画数] */
-CZD34.splice(CZD34.findIndex(function(x){return x[0]===' Bale';}),1);
-[' dam',' zhan',' str',' ve',' quat'].forEach(function(k){var i=CZD34.findIndex(function(x){return x[0]===k;});if(i>=0)CZD34.splice(i,1);});
 /* 寓言：[故事, 道理, 干扰道理1, 干扰道理2] */
 /* 标点进阶：[句子片段, 标点, 用法说明] */
 /* 多音字第二读音的同音字代读（TTS 读单字只会用最常见读音，用同音字带出第二读音的声音，再跟组词） */
@@ -2747,13 +2783,6 @@ function wpY34(){
 }
 
 /* ==================== 语文学科（五 · 六年级）==================== */
-BJ56.splice(BJ56.findIndex(function(x){return x[1]==='-store placeholder-';}),1);
-JS56.splice(JS56.findIndex(function(x){return x[0].indexOf(' friends ')>=0;}),1);
-XC56.splice(XC56.findIndex(function(x){return x[0]==='📘';}),1);
-XC56.splice(XC56.findIndex(function(x){return x[0].indexOf('的白杨树')>=0;}),1);
-
-SM.splice(SM.findIndex(function(x){return x[0].indexOf('光明和温暖')>=0;}),1);
-SM.splice(SM.findIndex(function(x){return x[0].indexOf('不但坚固')>=0;}),1);
 /* 五六年级查字典：[字, 音序大写, 部首, 除部首笔画数] */
 /* ==================== 五 · 六年级演示 ==================== */
 var demoPref={};  /* 演示区当前选中的句式类型，供「做一题」按类型出题 */
@@ -4171,6 +4200,7 @@ function setView(v,noPush){
   else{cv.style.opacity='0';hideTimer=setTimeout(function(){cv.style.visibility='hidden';},600);}
   if(v==='exam')startExam();
   if(window.M3D)M3D.active=(v==='demo');
+  window.__m3dActiveWanted=(v==='demo');
 }
 function openDemo(i){
   cur=(i+DEMOS.length)%DEMOS.length;
@@ -4251,7 +4281,10 @@ function refresh(d){
     var o=$('#out-'+c.k);if(o)o.textContent=String(st[c.k]);
   });
   $('#pFormula').textContent=d.formula(st);
-  if(d.mode==='3d'&&window.M3D){M3D.show(d.m3d,st);}
+  if(d.mode==='3d'){
+    if(window.M3D){M3D.show(d.m3d,st);}
+    else if(window.__loadM3D){window.__loadM3D(function(){if(window.M3D){window.M3D.active=true;M3D.show(d.m3d,st);}});}
+  }
   else{$('#stageDom').innerHTML=d.svg(st);if(d.mount){try{d.mount(st);}catch(_){}}}
 }
 function showScore(bump){
@@ -4261,7 +4294,10 @@ function showScore(bump){
 /* ================= 出题器（每个知识点 1 题，随机生成） ================= */
 var CUR_KP='';
 function Q(stem,ans,hint,exp,fig,opts,validate){
-  return {q:stem,ans:ans,hint:hint,exp:exp,fig:fig||'',opts:opts||null,validate:validate||null,kp:CUR_KP};
+  var g=curGrade||'g12';
+  var lv={'g12':'基础','y12':'基础','g34':'进阶','y34':'进阶','g56':'提高','y56':'提高'}[g]||'基础';
+  return {q:stem,ans:ans,hint:hint,exp:exp,fig:fig||'',opts:opts||null,validate:validate||null,
+    kp:CUR_KP,grade:g,difficulty:lv,type:opts?'choice':'input'};
 }
 /* B档：判断题池工厂注入。var 工具均已赋值；TQ 为函数声明（提升） */
 var U={TQ:TQ,pick:pick,rndInt:rndInt,koujue:koujue};
@@ -4749,17 +4785,12 @@ function wordProblem56(){
   var lo=rndInt(-9,-4),up=rndInt(3,12);
   return Q('凌晨的气温是 '+lo+'℃，日出后升高 '+up+'℃，此时的气温是 {{0}}℃。',[[lo+up]],'升高用加法：'+lo+' + '+up+'。',lo+' + '+up+' = '+(lo+up)+'（℃）');
 }
-function TQ(stem,ok,hint,exp){var q=Q('判断：'+stem+'。（{{0}}）',[[ok?0:1]],hint,(ok?'这个说法是对的。':'这个说法是错的。')+exp,'',[['对','错']]);q.tj=1;return q;}
+function TQ(stem,ok,hint,exp){var q=Q('判断：'+stem+'。（{{0}}）',[[ok?0:1]],hint,(ok?'这个说法是对的。':'这个说法是错的。')+exp,'',[['对','错']]);q.tj=1;q.type='judge';return q;}
 function judge12(){return JUDGE12._all();}
 function judge34(){return JUDGE34._all();}
 function judge56(){return JUDGE56._all();}
 /* 判断题按知识点分组：练习页可按知识点抽判断题，试卷仍混考 */
 
-/* 数据净化：清除占位行、英文残留行（首字段无中文或字段含 x 占位的一律剔除） */
-[JF34,GC34,CZD34,DU34,DU56,BJ34,BJ56,JS34,JS56,GL34,GL56,XC34,XC56,CY34,CY56,YY34,XX56,BD34,BD56,SM,RW,WY].forEach(function(a){
- for(var i=a.length-1;i>=0;i--){var x=a[i];
-  if(!x||typeof x[0]!=='string'||!/[\u4e00-\u9fa5]/.test(x[0])||x[1]==='x'||x[2]==='x'||x[3]==='x')a.splice(i,1);}
-});
 /* ============ 题库扩充：反向出题变体（同题型反方向，均为选择题） ============ */
 /* 查字法反向：音序→字、部首→字 */
 function czRevRows(T){var out=T.filter(function(x){return x&&x[1]&&x[2];});return out;}
@@ -5289,6 +5320,7 @@ function syncHome(){
 }
 function setGrade(g){
   if(!GRADES[g])return;
+  if(g.charAt(0)==='y'&&typeof ensureChineseData==='function')ensureChineseData();
   if(g===curGrade){setView('sky');return;}
   curGrade=g;DEMOS=GRADES[g].demos;GEN=GENS[g];
   cur=-1;st=null;prac.kp=null;prac.q=null;
@@ -5340,7 +5372,7 @@ function buildSubjects(){
     b.className='grade-btn subj-card'+(s.live?' primary':'');
     b.id='subj-'+s.id;b.type='button';
     b.innerHTML=subjIcon(s)+'<span class="g-name">'+esc(s.name)+'</span>'+
-      (s.live?'<span class="g-sub">开始学习 →</span>':'');
+      (s.live?'<span class="g-sub">开始学习 →</span>':'<span class="g-sub soon">即将开放</span>');
     b.addEventListener('click',function(){openGrade(s.name);});
     host.appendChild(b);
   });
@@ -5497,7 +5529,7 @@ function uiFlow(){
   showScore(false);setView('sky');
   return res;
 }
-function selfTest(){
+function runSelfTest(){
   var res=[];
   function t(n,ok,m){res.push({n:n,ok:!!ok,m:m||''});}
   t('首页光点',parts.length===N,'共 '+parts.length+' 个光点');
@@ -5701,13 +5733,19 @@ function selfTest(){
   });
   t('做一题题目对应知识点',sigAll.length===0,sigAll.slice(0,3).join(' ')||'84 个知识点各抽样 40 题，全部只考本知识点');
   t('三·四 / 五·六年级内容',gdBad.length===0,gdBad.slice(0,3).join(' ')||'每级 14 个知识点、判断题、试卷与题库抽样全部正确');
-  t('各年级板块题库规模',gdBad.length===0&&POOL.g12>=2900&&POOL.g34>=2900&&POOL.g56>=2900&&POOL.y12>=3000&&POOL.y34>=3000&&POOL.y56>=3000,'估算组合空间（去重前的不同题目数量）：数学约 '+POOL.g12+' / '+POOL.g34+' / '+POOL.g56+' 道，语文一·二约 '+POOL.y12+'、三·四约 '+POOL.y34+'、五·六约 '+POOL.y56+' 道（实测抽样去重 ≥3000）；'+bankInfo.join('，'));
+  t('各年级板块题库规模',gdBad.length===0&&POOL.g12>=2900&&POOL.g34>=2900&&POOL.g56>=2900&&POOL.y12>=3000&&POOL.y34>=3000&&POOL.y56>=3000,
+    '实测抽样去重（每板块随机抽 1200 题，去重后的不同题目数，作为有效题目数的可复核下限）：'+bankInfo.join('；')+
+    '。说明：以上是抽样实测值，并非人工审核后的题库总数；组合空间估算 数学约 '+POOL.g12+' / '+POOL.g34+' / '+POOL.g56+'、语文约 '+POOL.y12+' / '+POOL.y34+' / '+POOL.y56+'，仅表示参数可组合出的题目变体量，不代表题目质量或有效题数。');
   var okN=res.filter(function(r){return r.ok;}).length,box=$('#selftest');
   box.hidden=false;
   box.innerHTML='<h4>自检结果：'+okN+' / '+res.length+' 通过</h4>'+res.slice().sort(function(a,b){return (a.ok?1:0)-(b.ok?1:0);}).map(function(r){
     return '<div class="'+(r.ok?'ok':'bad')+'">'+(r.ok?'通过':'失败')+' · '+esc(r.n)+(r.m?'　'+esc(r.m):'')+'</div>';
   }).join('');
   return {ok:okN===res.length,pass:okN,total:res.length};
+}
+/* 自检覆盖语文板块，先按需加载语文题库再执行断言 */
+function selfTest(){
+  return (typeof ensureChineseData==='function'?ensureChineseData():Promise.resolve()).then(function(){return runSelfTest();});
 }
 window.__mathStar={selfTest:selfTest,openDemo:openDemo,openPractice:openPractice,setView:setView,DEMOS:DEMOS,GEN:GEN,GENS:GENS,GRADES:GRADES,getGrade:function(){return curGrade;},grade:grade,
   state:function(){return {score:score,exams:exams.length,cur:cur,
@@ -5812,11 +5850,10 @@ try{
 }catch(err){/* 增强层失败不影响课件功能 */}
 })();
 </script>
-<script src="three.min.js"></script>
 <script src="hanzi-writer.min.js"></script>
 <script>
 /* 知识星空 3D 演示引擎（Three.js r149，纯代码建模，无外部模型文件） */
-(function(){
+window.__initM3D=function(){
 if(typeof THREE==='undefined'){window.M3D=null;return;}
 var CD={GOLD:0xffd666,CYAN:0x78dcff,PINK:0xff8cc8,GRN:0x6fd7a0};
 var renderer=null,host=null,scene=null,camera=null,active=false,curKey=null,api=null;
@@ -6028,8 +6065,23 @@ function show(key,st){var sd=document.getElementById('stageDom');if(!sd||!B[key]
  else if(api&&api.update)api.update(st);
  cam();fit();}
 window.M3D={show:show,set active(v){active=v;},get active(){return active;}};
-try{if(typeof cur!=='undefined'&&typeof DEMOS!=='undefined'&&DEMOS[cur]&&DEMOS[cur].mode==='3d'&&typeof curView!=='undefined'&&curView==='demo'&&typeof st!=='undefined'){M3D.show(DEMOS[cur].m3d,st);}}catch(_){}
-})();
+/* 按需加载完成后同步当前视图状态，否则演示页不会进入渲染循环 */
+try{window.M3D.active=!!window.__m3dActiveWanted;}catch(_){}
+};
+window.__initM3D();
+/* Three.js 按需加载：仅在进入 3D 演示时才请求本地库，减少首屏体积 */
+window.__loadM3D=function(cb){
+  if(window.M3D){cb&&cb();return Promise.resolve();}
+  if(!window.__m3dLoading){
+    window.__m3dLoading=new Promise(function(res,rej){
+      var s=document.createElement('script');s.src='three.min.js';
+      s.onload=function(){try{window.__initM3D();}catch(e){}res();};
+      s.onerror=function(){rej(new Error('three.min.js 加载失败'));};
+      document.head.appendChild(s);
+    });
+  }
+  return window.__m3dLoading.then(function(){cb&&cb();},function(){});
+};
 
 </script>
 <script id="v2js">

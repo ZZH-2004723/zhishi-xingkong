@@ -584,7 +584,7 @@ var BS_NAMES=[];
 var BISHUN_KEYS=['十','口','木','火','月','田'];
 var PICT=[['日','太阳'],['月','月亮'],['水','流水'],['火','火苗'],['山','山峰'],['木','大树']];
 var PICT_DRAW={
-'日':function(cx,cy){return '<circle cx="'+cx+'" cy="'+cy+'" r="36" fill="none" stroke="#ffd666" stroke-width="6"/>'+C(cx,cy,5,'#ffd666');},
+'日':function(cx,cy){return '<circle cx="'+cx+'" cy="'+cy+'" r="36" fill="none" stroke="#ffd666" stroke-width="6"/><circle cx="'+cx+'" cy="'+cy+'" r="5" fill="#ffd666"/>';},
 '月':function(cx,cy){return '<path d="M'+(cx+10)+' '+(cy-38)+' A42 42 0 1 0 '+(cx+10)+' '+(cy+38)+' A33 33 0 1 1 '+(cx+10)+' '+(cy-38)+' Z" fill="none" stroke="#ffd666" stroke-width="6" stroke-linejoin="round"/>';},
 '水':function(cx,cy){return '<path d="M'+(cx-40)+' '+(cy-20)+' q20 -14 40 0 t40 0" fill="none" stroke="#ffd666" stroke-width="6" stroke-linecap="round"/><path d="M'+(cx-40)+' '+cy+' q20 -14 40 0 t40 0" fill="none" stroke="#ffd666" stroke-width="6" stroke-linecap="round"/><path d="M'+(cx-40)+' '+(cy+20)+' q20 -14 40 0 t40 0" fill="none" stroke="#ffd666" stroke-width="6" stroke-linecap="round"/>';},
 '火':function(cx,cy){return '<path d="M'+cx+' '+(cy-40)+' C'+(cx+10)+' '+(cy-18)+' '+(cx+22)+' '+(cy-8)+' '+(cx+12)+' '+(cy+12)+' C'+(cx+30)+' '+(cy+8)+' '+(cx+36)+' '+(cy+22)+' '+(cx+26)+' '+(cy+38)+' C'+(cx+18)+' '+(cy+52)+' '+(cx-18)+' '+(cy+52)+' '+(cx-26)+' '+(cy+38)+' C'+(cx-36)+' '+(cy+22)+' '+(cx-30)+' '+(cy+8)+' '+(cx-12)+' '+(cy+12)+' C'+(cx-22)+' '+(cy-8)+' '+(cx-10)+' '+(cy-18)+' '+cx+' '+(cy-40)+' Z" fill="none" stroke="#ffd666" stroke-width="5" stroke-linejoin="round"/>';},

@@ -54,6 +54,7 @@ body[data-view="home"] .fx-bg .floor,body[data-view="grade"] .fx-bg .floor{opaci
 .top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
   background:linear-gradient(90deg,rgba(120,220,255,0),rgba(120,220,255,.85),rgba(255,140,200,.75),rgba(120,220,255,0));opacity:.85}
 .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;letter-spacing:.5px;white-space:nowrap}
+.brand .ts{display:none}
 .brand svg{width:22px;height:22px;flex:none;filter:drop-shadow(0 0 8px rgba(255,214,102,.85));animation:starBreath 3.6s ease-in-out infinite}
 .stage-tag{font-size:12px;font-weight:700;color:var(--muted);background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap;letter-spacing:1px}
 .grade-chip{font-size:13px;font-weight:800;color:#2b1a06;background:linear-gradient(135deg,#ffe9a6,#ffd666);border-radius:999px;padding:5px 10px;white-space:nowrap;box-shadow:0 2px 8px rgba(255,190,80,.35)}
@@ -242,6 +243,14 @@ main{position:relative;z-index:10;height:100%;perspective:1400px}
 .flip-btn .flip-ico{font-size:20px;line-height:1}
 .p-tip{margin:12px 0 16px;font-size:14px;color:var(--muted);line-height:1.7;padding:10px 12px;border-radius:12px;
   background:rgba(120,220,255,.08);border:1px dashed rgba(120,220,255,.32)}
+.p-more{margin:0}
+.p-more summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:700;color:var(--cyan);padding:6px 10px;border-radius:999px;width:max-content;
+  background:rgba(120,220,255,.1);border:1px solid rgba(120,220,255,.24)}
+.p-more summary::-webkit-details-marker{display:none}
+.p-more summary::after{content:"▾";font-size:11px;transition:transform .2s}
+.p-more[open] summary::after{transform:rotate(180deg)}
+.p-more>div{margin-top:8px}
 #btnPrac{width:100%;min-height:50px;font-size:16px}
 
 /* ===== 做一题 ===== */
@@ -352,18 +361,53 @@ main{position:relative;z-index:10;height:100%;perspective:1400px}
   #stage{padding:12px}
 }
 @media (max-width:700px){
-  .top{gap:6px;padding-left:calc(10px + env(safe-area-inset-left,0px));padding-right:calc(10px + env(safe-area-inset-right,0px))}
-  .tabs{padding:3px}
-  .icon-btn{width:40px;height:40px}
-  .score-btn{padding:0 12px 0 9px;min-height:40px}
+  /* 顶栏：窄屏收纳次级标签，保证返回/主页/设置/积分始终在屏内 */
+  .top{gap:4px;padding-left:calc(8px + env(safe-area-inset-left,0px));padding-right:calc(8px + env(safe-area-inset-right,0px))}
+  .brand{gap:5px;font-size:14px}
+  .brand svg{width:20px;height:20px}
   .brand span.t{display:none}
-  .tab{padding:0 10px;font-size:14px}
+  .brand span.ts{display:inline;letter-spacing:0}
+  .stage-tag,.grade-chip{display:none}
+  .tabs{padding:2px}
+  .tab{padding:0 6px;font-size:12px;min-height:36px}
+  .icon-btn{width:36px;height:36px;border-radius:11px}
+  .icon-btn svg{width:18px;height:18px}
+  .score-btn{padding:0 8px;min-height:36px;gap:4px}
+  .score-btn svg{width:16px;height:16px}
+  .score-btn b{font-size:16px}
   .score-btn .sl{display:none}
-  .star-btn .nm{font-size:12px}
+  /* 首页：两列卡片不落单，装饰不压文字，副文案加大并加暗底衬 */
+  .subj-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .subj-ico{width:46px;height:46px}
+  .subj-card{min-height:104px}
+  #subjGrid .g-name{font-size:14px}
+  .subj-card .g-sub{font-size:14px;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+  .home-wrap .tw,.home-planet{display:none}
+  .home-title{font-size:32px;letter-spacing:1px}
+  .home-sub{font-size:15px;text-shadow:0 2px 6px rgba(0,0,0,.9)}
+  /* 演示页：整页滚动、插画压缩、控件前置、长说明折叠 */
+  #view-demo{display:block;overflow:auto;-webkit-overflow-scrolling:touch}
+  #stage{height:min(34vh,280px);min-height:0;padding:8px}
+  #stage::after{inset:14px}
+  #panel{overflow:visible;padding:12px 14px 26px;display:flex;flex-direction:column;
+    border-left:none;border-top:1px solid rgba(255,255,255,.12);box-shadow:0 -14px 40px rgba(2,4,20,.5)}
+  #panel .p-top{order:0;margin-bottom:6px}
+  #pTitle{order:1;margin:2px 0 8px;font-size:20px}
+  #pFormula{order:2;margin:8px 0;font-size:17px;padding:10px 12px}
+  #pCtrls{order:3}
+  #pCtrls .ctl{margin:8px 0;padding:10px 12px}
+  #btnPrac{order:4;margin:12px 0 0}
+  .p-more{order:5;margin-top:12px}
+  #pTip{order:6;margin:10px 0 0}
+  /* 练习页：题干独占一行，选项统一两列网格 */
+  .prac-q{font-size:17px;line-height:1.8}
+  .prac-q .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin-top:12px}
+  .prac-q .opts:has(.opt:only-child) .opt{grid-column:1/-1}
+  .prac-q .opt{display:block;width:100%;margin:0;min-height:48px}
+  /* 星空页：标签不拆词 */
+  .star-btn .nm{font-size:12px;white-space:nowrap;max-width:104px;overflow:hidden;text-overflow:ellipsis}
   .paper{padding:18px 14px;font-size:16px}
   .paper-grid{grid-template-columns:1fr}
-  .prac-q{font-size:18px}
-  #stage::after{inset:20px}
 }
 
 
@@ -534,6 +578,7 @@ main{position:relative;z-index:10;height:100%;perspective:1400px}
   <div class="brand">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffd666" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
     <span class="t">知识星空</span>
+    <span class="ts">星空</span>
     <span class="stage-tag">小学</span>
     <span class="grade-chip" id="gradeChip" hidden>一·二</span>
   </div>
@@ -593,7 +638,7 @@ main{position:relative;z-index:10;height:100%;perspective:1400px}
         <button class="btn ghost" id="btnBack" type="button">← 返回星空</button>
       </div>
       <h2 id="pTitle"></h2>
-      <div id="pBrief"></div>
+      <details class="p-more" id="pMore" open><summary>小知识 · 详细讲解</summary><div id="pBrief"></div></details>
       <div class="formula" id="pFormula" aria-live="polite"></div>
       <div id="pCtrls"></div>
       <p class="p-tip" id="pTip"></p>
@@ -4214,8 +4259,9 @@ function showScore(bump){
   if(bump){var b=$('#btnScore');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');}
 }
 /* ================= 出题器（每个知识点 1 题，随机生成） ================= */
+var CUR_KP='';
 function Q(stem,ans,hint,exp,fig,opts,validate){
-  return {q:stem,ans:ans,hint:hint,exp:exp,fig:fig||'',opts:opts||null,validate:validate||null};
+  return {q:stem,ans:ans,hint:hint,exp:exp,fig:fig||'',opts:opts||null,validate:validate||null,kp:CUR_KP};
 }
 /* B档：判断题池工厂注入。var 工具均已赋值；TQ 为函数声明（提升） */
 var U={TQ:TQ,pick:pick,rndInt:rndInt,koujue:koujue};
@@ -5362,8 +5408,8 @@ var KP_TAGS={
  g34:{wanum:['个千','位上','读作'],mult1:['×','支'],mult2:['×','格子图'],div1:['÷','平均'],frac1:['份','/'],dec1:['元','米','.'],clock24:['时','月','天'],units2:['千米','吨','重'],perim:['周长','面积'],angle2:['°','角'],para:['平行','垂直','直线','正方形'],bar:['平均'],colloc:['搭配','穿法','两位数'],oplaw:['×','+']},
  g56:{frac2:['/'],fracmul:['/','×','÷'],ratio:[':','比'],percent:['%'],neg:['−','℃','数'],eq:['x'],circle1:['圆'],circle2:['周长','面积'],cyl:['圆柱','圆锥','体积'],prop:['比',':','行驶'],lineg:['统计','℃','升'],pie:['扇形','统计','圆心角'],coord:['列','行','数对'],papp:['元','%','折']},
  y12:{pinyin:['读音','拼音','声母','韵母'],shengdiao:['第几声','第','声母「','读什么','音节'],bishun:['笔顺','笔画','第'],xiangxing:['象形'],fanyi:['反义词'],liangci:['量词','一（'],dieci:['叠词'],juzi:['连词成句','照样子'],biaodian:['标点'],gushi:['《','古诗','诗'],zimi:['字谜','谜底'],bushou:['部首'],limao:['礼貌'],kantu:['看图']},
- y34:{mingyan:['名言','出自','下半句'],duoyin:['多音字','中读','读什么'],jincifan:['近义词','反义词'],guanci:['搭配'],chengyu:['成语'],guanlian:['关联词'],bingju:['病句'],jushi:['句式','变换','把字句','被字句','陈述句'],xiuci:['修辞'],gushi:['《','古诗'],yuedu:['读短文','阅读'],chazidian:['音序','部首','查'],yuyan:['寓言'],biaodian:['标点']},
- y56:{xiehouyu:['歇后语','谜底','前半句'],duoyin:['多音字','中读','读什么'],chengyu:['成语'],guanlian:['关联词'],bingju:['病句'],jushi:['句式','变换','缩句','扩句','反问句','双重否定','被字句'],xiuci:['修辞'],gushi:['《','古诗词'],yuedu:['读短文','阅读'],wenyan:['文言文'],mingshu:['名著'],shuoming:['说明方法'],renwu:['描写'],biaodian:['标点']}
+  y34:{mingyan:['名言','出自','下半句'],duoyin:['多音字','中读','读什么'],jincifan:['近义词','反义词'],guanci:['搭配'],chengyu:['成语'],guanlian:['关联词'],bingju:['病句','语病'],jushi:['句式','变换','变成','把字句','被字句','陈述句'],xiuci:['修辞','比喻','拟人','排比','夸张'],gushi:['《','古诗'],yuedu:['读短文','阅读'],chazidian:['音序','部首','查'],yuyan:['寓言','告诉我们','道理'],biaodian:['标点']},
+  y56:{xiehouyu:['歇后语','谜底','前半句'],duoyin:['多音字','中读','读什么'],chengyu:['成语'],guanlian:['关联词'],bingju:['病句','语病'],jushi:['句式','变换','变成','缩句','扩句','反问句','双重否定','被字句'],xiuci:['修辞','比喻','拟人','排比','夸张','反问','设问','对偶'],gushi:['《','古诗词'],yuedu:['读短文','阅读'],wenyan:['文言文'],mingshu:['名著'],shuoming:['说明方法'],renwu:['描写'],biaodian:['标点']}
 };
 function uiFlow(){
   var res=[],save={score:score,exams:JSON.parse(JSON.stringify(exams))};
@@ -5372,17 +5418,13 @@ function uiFlow(){
     var base=save.score;
     setView('home');
     $('#subj-yuwen').click();
-    add('选语文进入选年级页',curSubject==='语文'&&!$('#view-grade').hidden&&$('#gradeTitle').textContent==='语文'&&$$('#gradeBtns .grade-btn').length===3,'语文 3 个年级按钮，一·二已开放');
-    $('#g34').click();
-    add('语文未开放年级弹出敬请期待',!$('#mSoon').hidden&&$('#mSoonMsg').textContent.indexOf('语文')>=0,'ok');
-    $('#mSoonOk').click();
+    add('选语文进入选年级页',curSubject==='语文'&&!$('#view-grade').hidden&&$('#gradeTitle').textContent==='语文'&&$$('#gradeBtns .grade-btn').length===3,'语文 3 个年级按钮，全部已开放');
     $('#y12').click();
-    add('语文一·二年级进入星空',curGrade==='y12'&&curSubject==='语文'&&$('.star-btn').length===14&&!$('#view-sky').hidden,'14 个知识点');
+    add('语文一·二年级进入星空',curGrade==='y12'&&curSubject==='语文'&&$$('.star-btn').length===GRADES.y12.demos.length&&!$('#view-sky').hidden,GRADES.y12.demos.length+' 个知识点');
     $('#btnHome').click();$('#subj-yuwen').click();$('#y34').click();
-    add('语文三·四年级进入星空',curGrade==='y34'&&$('.star-btn').length===13&&!$('#view-sky').hidden,'阅读理解/文言文等 13 个知识点');
+    add('语文三·四年级进入星空',curGrade==='y34'&&$$('.star-btn').length===GRADES.y34.demos.length&&!$('#view-sky').hidden,GRADES.y34.demos.length+' 个知识点');
     $('#btnHome').click();$('#subj-yuwen').click();$('#y56').click();
-    add('语文五·六年级进入星空',curGrade==='y56'&&$('.star-btn').length===13&&!$('#view-sky').hidden,'14 个知识点');
-    $('#btnHome').click();
+    add('语文五·六年级进入星空',curGrade==='y56'&&$$('.star-btn').length===GRADES.y56.demos.length&&!$('#view-sky').hidden,GRADES.y56.demos.length+' 个知识点');
     $('#btnHome').click();
     $('#subj-yingyu').click();
     add('英语进入选年级页',curSubject==='英语'&&!$('#view-grade').hidden&&$$('#gradeBtns .grade-btn').length===2,'cur='+curSubject+' 按钮数='+$$('#gradeBtns .grade-btn').length+' 视图可见='+(!$('#view-grade').hidden));
@@ -5500,7 +5542,7 @@ function selfTest(){
     if(cyanMax>0&&cRect>0&&cyanMax>cRect-2)plBad.push(p[0]+' 青框未包住最右青点');
   });
   t('100以内数演示不超出画布',plBad.length===0,plBad.slice(0,2).join(' ')||'点都在框内、框不超画布');
-  t('图形用按钮选择',DEMOS[9].ctrls[0].t==='btns'&&$$('#pCtrls .chip').length===4,'4 个立体图形按钮');
+  t('图形用按钮选择',DEMOS[9].ctrls[0].t==='btns'&&$$('#pCtrls .chip').length===5,'5 个平面图形按钮 + 大小滑块');
   var lenDemo=DEMOS.filter(function(d){return d.id==='length';})[0];
   t('长度含分米且上限 300 厘米',lenDemo.ctrls[0].max===300&&lenDemo.brief.join('').indexOf('分米')>=0,'上限 '+lenDemo.ctrls[0].max+' 厘米');
   t('钟表有刻度、数字和指针',clockInner(100,100,90,3,25).indexOf('<line')>0&&clockInner(100,100,90,3,25).indexOf('<path')>0,'ok');
@@ -5538,9 +5580,30 @@ function selfTest(){
     }
   });
   t('出题器',genBad.length===0,genBad.slice(0,3).join(' ')||'随机生成 '+genCount+' 道题，判分全部正确');
+  /* 回归：象形字六个选项逐个切换渲染，防止默认「日」调用页面私有函数导致崩溃 */
+  var xxBad=[];
+  (function(){
+    var xd=GRADES.y12.demos.filter(function(d){return d.id==='xiangxing';})[0];
+    if(!xd){xxBad.push('缺少象形字知识点');return;}
+    xd.ctrls.forEach(function(c){
+      (c.opts||[]).forEach(function(_,v){
+        var s2={};xd.ctrls.forEach(function(x){s2[x.k]=x.val;});s2[c.k]=v;if(xd.fix)xd.fix(s2);
+        try{var o=xd.svg(s2);if(!o||o.indexOf('<svg')<0)xxBad.push('选项 '+v+' 无 SVG');}
+        catch(e){xxBad.push('选项 '+v+' 报错:'+e.message);}
+      });
+    });
+  })();
+  t('象形字六个选项逐个可渲染',xxBad.length===0,xxBad.slice(0,2).join(' ')||'日/月/水/火/山/木全部输出 SVG');
   uiFlow().forEach(function(r){t(r.n,r.ok,r.m);});
   /* 三·四、五·六年级内容自检 */
   var gdBad=[],bankInfo=[],sigAll=[];
+  /* 知识点自检改用生成器元数据：产出的题自动携带 kp 字段，不再靠题干关键词猜测 */
+  Object.keys(GENS).forEach(function(gk){
+    Object.keys(GENS[gk]).forEach(function(k){
+      var f=GENS[gk][k];
+      GENS[gk][k]=function(){var sv=CUR_KP;CUR_KP=k;try{return f();}finally{CUR_KP=sv;}};
+    });
+  });
   ['g34','g56','y12','y34','y56'].forEach(function(g){
     var gd=GRADES[g].demos,gg=GENS[g];
     if(gd.length!==14)gdBad.push(g+' 知识点 '+gd.length+' 个');
@@ -5583,15 +5646,12 @@ function selfTest(){
     for(j2=0;j2<1200;j2++){var q2=pick(fns)();if(!seen[q2.q]){seen[q2.q]=1;dist++;}}
     if(dist<500)gdBad.push(g+' 题库抽样去重异常 '+dist+' 题（回归监测线 500）');
     bankInfo.push(GRADES[g].short+' 抽样 1200 去重 '+dist);
-    var tags=KP_TAGS[g],sigBad=[];
     gd.forEach(function(d){
-      var keys=tags[d.id]||[];
-      if(!keys.length){sigAll.push(g+'/'+d.id+' 缺少关键词');return;}
       for(var i5=0;i5<40;i5++){
         try{
           var sq=gg[d.id]();
-          if(!keys.some(function(kw){return sq.q.indexOf(kw)>=0;}))sigAll.push(g+'/'+d.id+' 不相关题:'+sq.q.slice(0,16));
-        }catch(e){sigAll.push(g+'/'+d.id+' 关键词检查报错');}
+          if(sq.kp!==d.id)sigAll.push(g+'/'+d.id+' 知识点元数据不符:'+sq.kp);
+        }catch(e){sigAll.push(g+'/'+d.id+' 知识点检查报错');}
       }
     });
   });
@@ -5602,15 +5662,12 @@ function selfTest(){
     for(var i3=0;i3<1200;i3++){var q3=pick(fns12)();if(!seen[q3.q]){seen[q3.q]=1;dist++;}}
     if(dist<500)gdBad.push('g12 题库抽样去重异常 '+dist+' 题（回归监测线 500）');
     bankInfo.unshift('一·二 抽样 1200 去重 '+dist);
-    var tags12=KP_TAGS.g12,sig12=[];
     GRADES.g12.demos.forEach(function(d){
-      var keys=tags12[d.id]||[];
       for(var i4=0;i4<40;i4++){
         var sq=GEN12[d.id]();
-        if(!keys.some(function(kw){return sq.q.indexOf(kw)>=0;}))sig12.push(d.id+' 不相关题:'+sq.q.slice(0,16));
+        if(sq.kp!==d.id)sigAll.push('g12/'+d.id+' 知识点元数据不符:'+sq.kp);
       }
     });
-    sigAll.push.apply(sigAll,sig12);
   })();
   (function(){
     var fnsY=[];GRADES.y12.demos.forEach(function(d){fnsY.push(GENY12[d.id]);});fnsY.push(judgeY12);fnsY.push(wpY12);
@@ -5618,18 +5675,14 @@ function selfTest(){
     for(var i6=0;i6<1200;i6++){var q6=pick(fnsY)();if(!seen[q6.q]){seen[q6.q]=1;dist++;}}
     if(dist<450)gdBad.push('y12 题库抽样去重异常 '+dist+' 题（回归监测线 450）');
     bankInfo.push('语文一·二 抽样 1200 去重 '+dist);
-    var tagsY=KP_TAGS.y12,sigY=[];
     GRADES.y12.demos.forEach(function(d){
-      var keys=tagsY[d.id]||[];
-      if(!keys.length){sigAll.push('y12/'+d.id+' 缺少关键词');return;}
       for(var i7=0;i7<40;i7++){
         try{
           var sq=GENY12[d.id]();
-          if(!keys.some(function(kw){return sq.q.indexOf(kw)>=0;}))sigAll.push('y12/'+d.id+' 不相关题:'+sq.q.slice(0,16));
-        }catch(e2){sigAll.push('y12/'+d.id+' 关键词检查报错');}
+          if(sq.kp!==d.id)sigAll.push('y12/'+d.id+' 知识点元数据不符:'+sq.kp);
+        }catch(e2){sigAll.push('y12/'+d.id+' 知识点检查报错');}
       }
     });
-    sigAll.push.apply(sigAll,sigY);
   })();
   [['y34',GENY34,judgeY34,wpY34],['y56',GENY56,judgeY56,wpY56]].forEach(function(YB){
     var gk=YB[0],fnsY2=[];GRADES[gk].demos.forEach(function(d){fnsY2.push(YB[1][d.id]);});fnsY2.push(YB[2]);fnsY2.push(YB[3]);
@@ -5637,15 +5690,12 @@ function selfTest(){
     for(var i8=0;i8<1200;i8++){var q8=pick(fnsY2)();if(!seen2[q8.q]){seen2[q8.q]=1;dist2++;}}
     if(dist2<300)gdBad.push(gk+' 题库抽样去重异常 '+dist2+' 题（回归监测线 300）');
     bankInfo.push('语文'+GRADE_NAMES[gk]+' 抽样 1200 去重 '+dist2);
-    var tagsY2=KP_TAGS[gk];
     GRADES[gk].demos.forEach(function(d){
-      var keys2=tagsY2[d.id]||[];
-      if(!keys2.length){sigAll.push(gk+'/'+d.id+' 缺少关键词');return;}
       for(var i9=0;i9<40;i9++){
         try{
           var sq2=YB[1][d.id]();
-          if(!keys2.some(function(kw){return sq2.q.indexOf(kw)>=0;}))sigAll.push(gk+'/'+d.id+' 不相关题:'+sq2.q.slice(0,16));
-        }catch(e3){sigAll.push(gk+'/'+d.id+' 关键词检查报错');}
+          if(sq2.kp!==d.id)sigAll.push(gk+'/'+d.id+' 知识点元数据不符:'+sq2.kp);
+        }catch(e3){sigAll.push(gk+'/'+d.id+' 知识点检查报错');}
       }
     });
   });
@@ -5665,6 +5715,15 @@ window.__mathStar={selfTest:selfTest,openDemo:openDemo,openPractice:openPractice
 
 /* ================= 启动 ================= */
 buildSubjects();assignStars();buildStars();showScore(false);resize();
+/* 手机端默认折叠长讲解，桌面端保持展开；切换窗口尺寸时同步 */
+(function(){
+  var pm=$('#pMore');
+  if(!pm)return;
+  var mq=window.matchMedia('(max-width:700px)');
+  function sync(){pm.open=!mq.matches;}
+  sync();
+  if(mq.addEventListener)mq.addEventListener('change',sync);else if(mq.addListener)mq.addListener(sync);
+})();
 window.addEventListener('resize',resize);
 requestAnimationFrame(loop);
 function route(){

@@ -1745,18 +1745,6 @@ function hydrateChineseData(){
   YD_KEYS=Q.YD_KEYS;CZD_KEYS=Q.CZD_KEYS;SCE34=Q.SCE34;BDOPT=Q.BDOPT;
   DU56=Q.DU56;CY56=Q.CY56;XX56=Q.XX56;GL56=Q.GL56;BJ56=Q.BJ56;JS56=Q.JS56;XC56=Q.XC56;POEMS56=Q.POEMS56;YD56=Q.YD56;
   WY=Q.WY;MS=Q.MS;SM=Q.SM;RW=Q.RW;BD56=Q.BD56;CZD56=Q.CZD56;DUK=Q.DUK;GSK=Q.GSK;YDK=Q.YDK;WYK=Q.WYK;SCE56=Q.SCE56;
-  /* 数据清洗原本在模块顶层执行，现随题库加载一并处理 */
-  JF34.splice(JF34.findIndex(function(x){return x[0]===' cool';}),1);
-  ['鼓?','温暖?','平静?','savings'].forEach(function(k){var i=JF34.findIndex(function(x){return x[0]===k;});if(i>=0)JF34.splice(i,1);});
-  GC34.splice(GC34.findIndex(function(x){return x[0]===' hairstyle';}),1);
-  BJ56.splice(BJ56.findIndex(function(x){return x[1]==='-store placeholder-';}),1);
-  JS56.splice(JS56.findIndex(function(x){return x[0].indexOf(' friends ')>=0;}),1);
-  XC56.splice(XC56.findIndex(function(x){return x[0]==='📘';}),1);
-  XC56.splice(XC56.findIndex(function(x){return x[0].indexOf('的白杨树')>=0;}),1);
-  SM.splice(SM.findIndex(function(x){return x[0].indexOf('光明和温暖')>=0;}),1);
-  SM.splice(SM.findIndex(function(x){return x[0].indexOf('不但坚固')>=0;}),1);
-  CZD34.splice(CZD34.findIndex(function(x){return x[0]===' Bale';}),1);
-  [' dam',' zhan',' str',' ve',' quat'].forEach(function(k){var i=CZD34.findIndex(function(x){return x[0]===k;});if(i>=0)CZD34.splice(i,1);});
   /* 数据净化：清除占位行、英文残留行（首字段无中文或字段含 x 占位的一律剔除） */
   [JF34,GC34,CZD34,DU34,DU56,BJ34,BJ56,JS34,JS56,GL34,GL56,XC34,XC56,CY34,CY56,YY34,XX56,BD34,BD56,SM,RW,WY].forEach(function(a){
     for(var i=a.length-1;i>=0;i--){var x=a[i];
@@ -4508,7 +4496,7 @@ var GEN12={
  seq:function(){
   var st=rndInt(2,9),dir=rndInt(0,1),a=rndInt(1,20),arr=[],i,k=rndInt(0,7);
   if(dir)a=a+st*5;
-  var d=dir?a-st:a+st;
+  var d=dir?-st:st;
   for(i=0;i<5;i++)arr.push(a+d*i);
   if(k===0)return Q('找规律填数：'+arr.join('，')+'，{{0}}',[[a+d*5]],'相邻两个数相差 '+d+'，'+(dir?'每次减':'每次加')+' '+Math.abs(d)+'。','下一个数是 '+(a+d*5));
   if(k===1){var pos=rndInt(1,3),cp=arr.slice();cp[pos]='□';return Q('找规律：'+cp.join('，')+'，□里是 {{0}}',[[a+d*pos]],'相邻两个数相差 '+d+'。','□ = '+(a+d*pos));}
@@ -4611,7 +4599,7 @@ var GEN34={
    if(k===3){var d3=rndInt(5,9),a3=rndInt(1,d3-1),b3=rndInt(1,d3-a3);return Q('把 '+d3+' 份中的 '+a3+' 份和 '+b3+' 份合起来，是 {{0}}/'+d3+'。',[[a3+b3]],'分母不变，分子相加。','是 '+(a3+b3)+'/'+d3);}
    if(k===5){var d5=rndInt(5,9),a5=rndInt(1,d5-2),c5=rndInt(1,d5-1-a5);return Q(a5+'/'+d5+' + '+c5+'/'+d5+' = {{0}}/'+d5+'。',[[a5+c5]],'分母相同，分子相加，分母不变。',a5+'/'+d5+' + '+c5+'/'+d5+' = '+(a5+c5)+'/'+d5);}
    if(k===6){var d6=rndInt(5,9),a6=rndInt(2,d6-1),c6=rndInt(1,a6-1);return Q(a6+'/'+d6+' − '+c6+'/'+d6+' = {{0}}/'+d6+'。',[[a6-c6]],'分母相同，分子相减，分母不变。',a6+'/'+d6+' − '+c6+'/'+d6+' = '+(a6-c6)+'/'+d6);}
-   if(k===7){var d7=pick([5,6,7,8,9,10]),n7=rndInt(1,d7-1),m7=rndInt(1,d7-1);if(m7===n7)m7=n7<d7?n7+1:n7-1;var bg7=n7>m7?0:1;return Q(n7+'/'+d7+' ○ '+m7+'/'+d7+'，在○里填 {{0}}。',[[bg7]],'分母相同，分子大的那个分数大。',n7+'/'+d7+(bg7?' ＞ ':' ＜ ')+m7+'/'+d7,'',[['＞','＜']]);}
+   if(k===7){var d7=pick([5,6,7,8,9,10]),n7=rndInt(1,d7-1),m7=rndInt(1,d7-1);if(m7===n7)m7=n7===d7-1?n7-1:n7+1;var bg7=n7>m7?0:1;return Q(n7+'/'+d7+' ○ '+m7+'/'+d7+'，在○里填 {{0}}。',[[bg7]],'分母相同，分子大的那个分数大。',n7+'/'+d7+(bg7?' ＞ ':' ＜ ')+m7+'/'+d7,'',[['＞','＜']]);}
    var d4=rndInt(5,9),a4=rndInt(2,d4-1),b4=rndInt(1,a4-1);
   return Q(a4+'/'+d4+' − '+b4+'/'+d4+' = {{0}}/'+d4+'。',[[a4-b4]],'分母不变，分子相减。',a4+'/'+d4+' − '+b4+'/'+d4+' = '+(a4-b4)+'/'+d4);
  },
@@ -4689,7 +4677,9 @@ var GEN34={
   bar:function(){
    var k=rndInt(0,6),avg=rndInt(100,140),n=rndInt(3,4),sum=avg*n,vals=[],i,s=0;
   for(i=0;i<n;i++){var v=rndInt(avg-20,avg+20);vals.push(v);s+=v;}
-  vals[0]+=sum-s;
+  var diff=sum-s,step=Math.floor(diff/n),rem=diff-step*n;
+  for(i=0;i<n;i++)vals[i]+=step;
+  vals[0]+=rem;
   if(k===0)return Q('小军 '+n+' 次跳绳的成绩是 '+vals.join('、')+'，平均每次跳 {{0}} 下。',[[avg]],'平均数 = 总数 ÷ 次数。','('+vals.join(' + ')+') ÷ '+n+' = '+avg+'（下）');
   if(k===1)return Q('兴趣小组 '+n+' 人共采集标本 '+sum+' 件，平均每人采集 {{0}} 件。',[[avg]],'总数 ÷ 人数 = 平均数。',sum+' ÷ '+n+' = '+avg+'（件）');
    if(k===2){var mx=Math.max.apply(null,vals),mn=Math.min.apply(null,vals);return Q('这组数据平均数是 '+avg+'，最大值与最小值的差是 {{0}}。',[[mx-mn]],'先找最大最小，再相减。',mx+' − '+mn+' = '+(mx-mn));}
@@ -4767,7 +4757,7 @@ var GEN56={
   }
   if(k===3){
     var b4=rndInt(2,7),a4=rndInt(1,b4-1),g5=gcd(a4,b4);
-    return Q(a4+'/'+b4+' 的倒数是 {{0}}/{{1}}。',[[b4/g5],[a4/g5]],'交换分子和分母的位置。',a4+'/'+b4+' 的倒数是 '+b4+'/'+a4);
+    return Q(a4+'/'+b4+' 的倒数是 {{0}}/{{1}}（约成最简分数）。',[[b4/g5],[a4/g5]],'交换分子和分母的位置，再约分。',a4+'/'+b4+' 的倒数是 '+(b4/g5)+'/'+(a4/g5));
   }
   if(k===4){var b=rndInt(2,6),d=rndInt(2,6),a=rndInt(1,b-1),c=rndInt(1,d-1),e=rndInt(2,4),num=a*c,den=b*d*e,g=gcd(num,den);return Q(a+'/'+b+' × '+c+'/'+d+' ÷ '+e+' = {{0}}/{{1}}（约成最简分数）',[[num/g],[den/g]],'除以 '+e+' 等于乘 1/'+e+'，先算乘法再约分。',a+'/'+b+' × '+c+'/'+d+' ÷ '+e+' = '+num+'/'+den+' = '+(num/g)+'/'+(den/g));}
   if(k===5){var b=pick([2,3,4,5]),L=b*rndInt(2,9),a=rndInt(1,b-1);return Q('一根绳子长 '+L+' 米，用去它的 '+a+'/'+b+'，用去了 {{0}} 米。',[[L/b*a]],'求一个数的几分之几用乘法。',L+' × '+a+'/'+b+' = '+L+' ÷ '+b+' × '+a+' = '+(L/b*a)+'（米）');}

@@ -30,7 +30,7 @@ var JUDGE34={
   function(){return TQ('1.2 米 = 1 米 2 厘米',false,'0.2 米 = 2 分米。','1.2 米 = 1 米 2 分米');}
  ],
  clock24:[
-  function(){var h=rndInt(1,12);return TQ('下午 '+h+' 时用 24 时计时法是 '+(h+12)+' 时',true,'下午时刻加 12。',h+' + 12 = '+(h+12));},
+  function(){var h=rndInt(1,11);return TQ('下午 '+h+' 时用 24 时计时法是 '+(h+12)+' 时',true,'下午时刻加 12。',h+' + 12 = '+(h+12));},
   function(){return TQ('一天有 12 小时',false,'一天有 24 小时。','1 天 = 24 小时');}
  ],
  units2:[

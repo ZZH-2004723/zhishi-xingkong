@@ -894,7 +894,7 @@ function shapeSVG(i){
     '<path d="'+shapePath(i,100,70,34)+'" fill="#ffe9a8" stroke="#333" stroke-width="3" stroke-linejoin="round"/>','fig');
 }
 function angleSVG(d){
-  var vx=40,vy=130,len=105,a=d*Math.PI/180,out='<rect width="180" height="160" rx="10" fill="#fffdf6"/>';
+  var vx=85,vy=130,len=90,a=d*Math.PI/180,out='<rect width="180" height="160" rx="10" fill="#fffdf6"/>';
   out+=L(vx,vy,vx+len,vy,'#1c1c1c',3)+L(vx,vy,vx+Math.cos(a)*len,vy-Math.sin(a)*len,'#1c1c1c',3);
   if(d===90)out+='<path d="M'+(vx+18)+' '+vy+'V'+(vy-18)+'H'+vx+'" fill="none" stroke="#c0392b" stroke-width="2"/>';
   return S(180,160,out,'fig');
@@ -2434,10 +2434,10 @@ var DEMOSY34=[
  brief:['比喻：把一样东西比作另一样，有「像、好像、仿佛」。','拟人：把事物当成人来写，它会唱歌、跳舞。','排比：三个或以上结构相似的句子连着说，读起来有气势；夸张：故意夸大。'],
  tip:'点一个例句，看它用了哪种修辞魔法。',
  ctrls:[{t:'btns',k:'c',label:'点一个例句',opts:['比喻 1','拟人 1','排比 1','夸张 1','比喻 2','拟人 2'],val:0}],
- formula:function(s){var e=XC34[s.c];return e[1]+'：'+e[0];},
- onCtl:function(st,k){if(k==='c'){var e=XC34[st.c];speak(ttsClass(e[1]+'句',e[0]));}},
+ formula:function(s){var e=jsByType(XC34,[['比喻',0],['拟人',0],['排比',0],['夸张',0],['比喻',1],['拟人',1]][s.c]);return e[1]+'：'+e[0];},
+ onCtl:function(st,k){if(k==='c'){var e=jsByType(XC34,[['比喻',0],['拟人',0],['排比',0],['夸张',0],['比喻',1],['拟人',1]][st.c]);speak(ttsClass(e[1]+'句',e[0]));}},
  svg:function(s){
-  var e=XC34[s.c],out='',per=e[0].length>18?12:16,lines=[];
+  var e=jsByType(XC34,[['比喻',0],['拟人',0],['排比',0],['夸张',0],['比喻',1],['拟人',1]][s.c]),out='',per=e[0].length>18?12:16,lines=[];
   for(var i=0;i<e[0].length;i+=per)lines.push(e[0].slice(i,i+per));
   var cols={'比喻':'#78dcff','拟人':'#96ffaa','排比':'#ffd666','夸张':'#ff8cc8'};
   out+=R(60,80,480,140,14,'fill="rgba(255,255,255,.04)" stroke="'+cols[e[1]]+'66" stroke-width="2.5"');
@@ -2758,7 +2758,7 @@ GENY34.gushi=function(){
 };
 GENY34.yuedu=function(){
  var y=pick(YD34),qi=2+rndInt(0,2)*4,r=mkOpts(y[qi+1],[y[qi+2],y[qi+3]],3);
- return Q('读短文《'+y[0]+'》\n'+y[1]+'\n'+y[qi]+'（{{0}}）',[[r[1]]],'答案就藏在短文的句子里。','答案是：'+y[qi+1],'',[r[0]]);
+ return Q('读短文《'+y[0]+'》\n'+y[1]+'\n'+y[qi]+'（{{0}}）',[[r[1]]],'答案就藏在短文的句子里。',ttsAnswer(y[qi+1]),'',[r[0]]);
 };
 GENY34.chazidian=function(){
  var e=pick(CZD34),k=rndInt(0,3),r;
@@ -2837,7 +2837,7 @@ var demoPref={};  /* 演示区当前选中的句式类型，供「做一题」�
 function jsByType(arr,pair){var hit=arr.filter(function(x){return x[1]===pair[0];});return hit[Math.min(pair[1],hit.length-1)]||arr[0];}
 var DEMOSY56=[
 {id:'duoyin',name:'多音字进阶',tag:'一字多音',col:[255,170,120],
- brief:['高年级的多音字更难：差 chā/chā/chāi、着 zhuó/zháo/zhe……','读音变了，意思和用法全变了。'],
+ brief:['高年级的多音字更难：差 chā/chà/chāi、着 zhuó/zháo/zhe……','读音变了，意思和用法全变了。'],
  tip:'点一个字，点「翻转卡片」按钮看两个读音和组词。',
  ctrls:[{t:'btns',k:'c',label:'点一个字',opts:['济','壳','笼','挑','载','着'],val:0},{t:'flip',k:'f',label:'翻转卡片',val:0}],
  formula:function(s){var e=DU56.find(function(x){return x[0]===DUK[s.c];});return '「'+e[0]+'」'+e[1]+'（'+e[2]+'）／ '+e[3]+'（'+e[4]+'）';},
@@ -2926,10 +2926,10 @@ var DEMOSY56=[
  brief:['设问是自己提问自己回答；反问是只问不答，答案就在问句里。','对偶两句字数相等、结构相同；借代用相关的事物代替本体。'],
  tip:'点一个例句，看它用了哪种修辞。',
  ctrls:[{t:'btns',k:'c',label:'点一个例句',opts:['打比方','反问','设问','对偶','夸张','拟人'],val:0}],
- formula:function(s){var e=XC56[s.c];return e[1]+'：'+e[0];},
- onCtl:function(st,k){if(k==='c'){var e=XC56[st.c];speak(ttsClass(e[1],e[0]));}},
+ formula:function(s){var e=jsByType(XC56,[['打比方（比喻）',0],['反问',0],['设问（自问自答）',0],['对偶',0],['夸张',0],['拟人',0]][s.c]);return e[1]+'：'+e[0];},
+ onCtl:function(st,k){if(k==='c'){var e=jsByType(XC56,[['打比方（比喻）',0],['反问',0],['设问（自问自答）',0],['对偶',0],['夸张',0],['拟人',0]][st.c]);speak(ttsClass(e[1],e[0]));}},
  svg:function(s){
-  var e=XC56[s.c],out='',per=15,lines=[];
+  var e=jsByType(XC56,[['打比方（比喻）',0],['反问',0],['设问（自问自答）',0],['对偶',0],['夸张',0],['拟人',0]][s.c]),out='',per=15,lines=[];
   for(var i=0;i<e[0].length;i+=per)lines.push(e[0].slice(i,i+per));
   var cols={'打比方（比喻）':'#78dcff','反问':'#ff8cc8','设问（自问自答）':'#ffd666','对偶':'#96ffaa','夸张':'#ffaf7c','拟人':'#d8a8ff','拟人（夸张）':'#d8a8ff'};
   out+=R(60,76,480,140,14,'fill="rgba(255,255,255,.04)" stroke="'+(cols[e[1]]||'#78dcff')+'66" stroke-width="2.5"');
@@ -3004,10 +3004,10 @@ var DEMOSY56=[
  brief:['说明文常用的说明方法：举例子、列数字、打比方、作比较。','「一百三十万个地球才能抵得上一个太阳」就是作比较+列数字。'],
  tip:'点一个例句，看它用了哪种说明方法。',
  ctrls:[{t:'btns',k:'c',label:'点一个例句',opts:['列数字 1','打比方','作比较','举例子','列数字 2','打比方 2'],val:0}],
- formula:function(s){var e=SM[s.c];return e[1]+'：'+e[0];},
- onCtl:function(st,k){if(k==='c'){var e=SM[st.c];speak(ttsClass(e[1],e[0]));}},
+ formula:function(s){var e=jsByType(SM,[['列数字',0],['打比方',0],['作比较',0],['举例子',0],['列数字',1],['打比方',1]][s.c]);return e[1]+'：'+e[0];},
+ onCtl:function(st,k){if(k==='c'){var e=jsByType(SM,[['列数字',0],['打比方',0],['作比较',0],['举例子',0],['列数字',1],['打比方',1]][st.c]);speak(ttsClass(e[1],e[0]));}},
  svg:function(s){
-  var e=SM[s.c],out='',per=16,lines=[];
+  var e=jsByType(SM,[['列数字',0],['打比方',0],['作比较',0],['举例子',0],['列数字',1],['打比方',1]][s.c]),out='',per=16,lines=[];
   for(var i=0;i<e[0].length;i+=per)lines.push(e[0].slice(i,i+per));
   var cols={'列数字':'#78dcff','打比方':'#96ffaa','作比较':'#ffd666','举例子':'#ff8cc8'};
   out+=R(60,76,480,140,14,'fill="rgba(140,230,255,.06)" stroke="'+(cols[e[1]]||'#78dcff')+'66" stroke-width="2.5"');
@@ -3020,10 +3020,10 @@ var DEMOSY56=[
  brief:['描写人物的方法：外貌描写、动作描写、语言描写、心理描写、神态描写。','读文章时找出描写方法，人物形象就活起来了。'],
  tip:'点一个例句，看它从哪个角度描写人物。',
  ctrls:[{t:'btns',k:'c',label:'点一个例句',opts:['外貌 1','动作 1','语言 1','心理 1','神态 1','外貌 2'],val:0}],
- formula:function(s){var e=RW[s.c];return e[1]+'：'+e[0];},
- onCtl:function(st,k){if(k==='c'){var e=RW[st.c];speak(ttsClass(e[1],e[0]));}},
+ formula:function(s){var e=jsByType(RW,[['外貌描写',0],['动作描写',0],['语言描写',0],['心理描写',0],['神态描写',0],['外貌描写',1]][s.c]);return e[1]+'：'+e[0];},
+ onCtl:function(st,k){if(k==='c'){var e=jsByType(RW,[['外貌描写',0],['动作描写',0],['语言描写',0],['心理描写',0],['神态描写',0],['外貌描写',1]][st.c]);speak(ttsClass(e[1],e[0]));}},
  svg:function(s){
-  var e=RW[s.c],out='',per=16,lines=[];
+  var e=jsByType(RW,[['外貌描写',0],['动作描写',0],['语言描写',0],['心理描写',0],['神态描写',0],['外貌描写',1]][s.c]),out='',per=16,lines=[];
   for(var i=0;i<e[0].length;i+=per)lines.push(e[0].slice(i,i+per));
   var cols={'外貌描写':'#78dcff','动作描写':'#96ffaa','语言描写':'#ffd666','心理描写':'#ff8cc8','神态描写':'#d8a8ff'};
   out+=R(60,76,480,140,14,'fill="rgba(255,160,170,.06)" stroke="'+cols[e[1]]+'66" stroke-width="2.5"');
@@ -3185,7 +3185,7 @@ GENY56.gushi=function(){
 };
 GENY56.yuedu=function(){
  var y=pick(YD56),qi=2+rndInt(0,2)*4,r=mkOpts(y[qi+1],[y[qi+2],y[qi+3]],3);
- return Q('读短文《'+y[0]+'》\n'+y[1]+'\n'+y[qi]+'（{{0}}）',[[r[1]]],'答案在短文里，联系上下文想一想。','答案是：'+y[qi+1],'',[r[0]]);
+ return Q('读短文《'+y[0]+'》\n'+y[1]+'\n'+y[qi]+'（{{0}}）',[[r[1]]],'答案在短文里，联系上下文想一想。',ttsAnswer(y[qi+1]),'',[r[0]]);
 };
 GENY56.wenyan=function(){
  var e=pick(WY),k=rndInt(0,2),r;
@@ -4759,7 +4759,7 @@ var GEN56={
   }
   if(k===1){
     var b2=rndInt(2,6),a2=rndInt(1,b2-1),c2=rndInt(2,5),g3=gcd(a2,b2*c2);
-    return Q(a2+'/'+b2+' ÷ '+c2+' = {{0}}/{{1}}（约成最简分数）',[[a2],[b2*c2/g3]],'除以一个数等于乘它的倒数 1/'+c2+'。',a2+'/'+b2+' ÷ '+c2+' = '+a2+'/'+(b2*c2)+(g3>1?' = '+(a2/g3)+'/'+(b2*c2/g3):''));
+    return Q(a2+'/'+b2+' ÷ '+c2+' = {{0}}/{{1}}（约成最简分数）',[[a2/g3],[b2*c2/g3]],'除以一个数等于乘它的倒数 1/'+c2+'。',a2+'/'+b2+' ÷ '+c2+' = '+a2+'/'+(b2*c2)+(g3>1?' = '+(a2/g3)+'/'+(b2*c2/g3):''));
   }
   if(k===2){
     var b3=rndInt(3,7),a3=rndInt(1,b3-1),n3=rndInt(2,5),g4=gcd(a3*n3,b3);
@@ -4791,7 +4791,7 @@ var GEN56={
     return Q('按 '+pr4[0]+' : '+pr4[1]+' 分配 '+tot+'，前一份是 {{0}}。',[[pr4[0]*m4]],'先求总份数，再求一份是多少。',tot+' ÷ '+(pr4[0]+pr4[1])+' × '+pr4[0]+' = '+(pr4[0]*m4));
   }
   if(k===4){var m=rndInt(2,12),tot=5*m;return Q('把 '+tot+' 按 2 : 3 分配，较大的一份是 {{0}}。',[[3*m]],'总份数是 5，先求一份：'+tot+' ÷ 5 = '+m+'。',tot+' ÷ (2+3) = '+m+'，较大的一份 = '+m+' × 3 = '+(3*m));}
-  if(k===5){var pr=pick([[3,2],[5,3],[4,3],[5,2],[7,3]]),m=rndInt(2,9),len=pr[0]*m,wid=pr[1]*m;return Q('一个长方形长 '+len+' 厘米，宽 '+wid+' 厘米，长与宽的比值是 {{0}}。',[[pr[0]+'/'+pr[1]]],'比值 = 长 ÷ 宽，再化成最简分数。',len+' : '+wid+' = '+pr[0]+' : '+pr[1]+'，比值是 '+pr[0]+'/'+pr[1],'',null,textAns(pr[0]+'/'+pr[1]));}
+  if(k===5){var pr=pick([[3,2],[5,3],[4,3],[5,2],[7,3]]),m=rndInt(2,9),len=pr[0]*m,wid=pr[1]*m;var q=Q('一个长方形长 '+len+' 厘米，宽 '+wid+' 厘米，长与宽的比值是 {{0}}。',[[pr[0]+'/'+pr[1]]],'比值 = 长 ÷ 宽，再化成最简分数。',len+' : '+wid+' = '+pr[0]+' : '+pr[1]+'，比值是 '+pr[0]+'/'+pr[1],'',null,textAns(pr[0]+'/'+pr[1]));q.textMode=1;return q;}
   if(k===6){var v=rndInt(2,9),m=rndInt(2,9),a=v*m;return Q('一个比的前项是 '+a+'，比值是 '+v+'，它的后项是 {{0}}。',[[m]],'比值 = 前项 ÷ 后项，所以后项 = 前项 ÷ 比值。',a+' ÷ '+v+' = '+m);}
   var a5=rndInt(2,9),b5=rndInt(2,9);
   return Q(a5+' : '+b5+' 中，比的前项是 '+a5+'，后项是 {{0}}。',[[b5]],'冒号后面的数是后项。',a5+' : '+b5+' 的后项是 '+b5);
@@ -4808,7 +4808,7 @@ var GEN56={
   if(k===4){var b=pick([2,4,5,10,20,25,50]),a=rndInt(1,b-1),pct=a*100/b;return Q('把 '+a+'/'+b+' 化成百分数是 {{0}}%。',[[pct]],'分数化百分数：用分数乘 100%。',a+'/'+b+' × 100% = '+pct+'%');}
   if(k===5){var total=rndInt(2,10)*10,pct=pick([20,30,40,50,60,70,80]),boys=total*pct/100;return Q('六(1)班有 '+total+' 名学生，其中 '+boys+' 名是男生，男生占全班的 {{0}}%。',[[pct]],'百分率 = 部分 ÷ 总数 × 100%。',boys+' ÷ '+total+' × 100% = '+pct+'%');}
   if(k===6){var base=rndInt(1,5)*20,pct=pick([10,20,25,50]),v=base*pct/100;return Q('一个数的 '+pct+'% 是 '+v+'，这个数是 {{0}}。',[[base]],'已知一个数的百分之几是多少，求这个数用除法。',v+' ÷ '+pct+'% = '+base);}
-  var p5=pick([25,50,75]),mo=mkOpts(String(p5/100),['0.'+p5,String(p5),String(p5*10)],3);
+  var p5=pick([25,50,75]),mo=mkOpts(String(p5/100),[String(p5/10),String(p5),String(p5*10)],3);
   return Q(p5+'% 写成小数是 {{0}}。',[[mo[1]]],'百分数除以 100 就是小数。',p5+'% = '+(p5/100),'',[mo[0]]);
  },
  neg:function(){
@@ -4851,8 +4851,8 @@ var GEN56={
   if(k===1){var d=rndInt(2,20);return Q('一个圆的直径是 '+d+' 厘米，周长约是 {{0}} 厘米。',[[+(3.14*d).toFixed(2)]],'C = πd。','C = 3.14 × '+d+' = '+(3.14*d).toFixed(2)+'（厘米）');}
   if(k===2)return Q('一个圆的半径是 '+r+' 厘米，面积约是 {{0}} 平方厘米。',[[+(3.14*r*r).toFixed(2)]],'S = πr² = 3.14 × '+r+' × '+r+'。','S = 3.14 × '+r+'² = '+(3.14*r*r).toFixed(2)+'（平方厘米）');
   if(k===3){var r3=rndInt(1,18);return Q('一个半圆的半径是 '+r3+' 厘米，它所在圆的周长约是 {{0}} 厘米。',[[+(2*3.14*r3).toFixed(2)]],'先求整圆的周长。','C = 2 × 3.14 × '+r3+' = '+(2*3.14*r3).toFixed(2)+'（厘米）');}
-  if(k===4){var R=rndInt(3,12),r=rndInt(1,R-1),N=R*R-r*r;return Q('一个圆环，外圆半径 '+R+' 厘米，内圆半径 '+r+' 厘米，圆环面积是 {{0}} 平方厘米。',[[N+'π']],'圆环面积 = π(R² − r²)。','S = π×'+R+'² − π×'+r+'² = ('+(R*R)+' − '+(r*r)+')π = '+N+'π（平方厘米）','',null,textAns(N+'π'));}
-  if(k===5){var t=rndInt(1,8),r=2*t,N=r*r/2;return Q('一个半圆的半径是 '+r+' 厘米，它的面积是 {{0}} 平方厘米。',[[N+'π']],'半圆面积 = 整圆面积 ÷ 2 = πr² ÷ 2。','S = π × '+r+'² ÷ 2 = '+(r*r)+'π ÷ 2 = '+N+'π（平方厘米）','',null,textAns(N+'π'));}
+  if(k===4){var R=rndInt(3,12),r=rndInt(1,R-1),N=R*R-r*r;var q=Q('一个圆环，外圆半径 '+R+' 厘米，内圆半径 '+r+' 厘米，圆环面积是 {{0}} 平方厘米。',[[N+'π']],'圆环面积 = π(R² − r²)。','S = π×'+R+'² − π×'+r+'² = ('+(R*R)+' − '+(r*r)+')π = '+N+'π（平方厘米）','',null,textAns(N+'π'));q.textMode=1;return q;}
+  if(k===5){var t=rndInt(1,8),r=2*t,N=r*r/2;var q=Q('一个半圆的半径是 '+r+' 厘米，它的面积是 {{0}} 平方厘米。',[[N+'π']],'半圆面积 = 整圆面积 ÷ 2 = πr² ÷ 2。','S = π × '+r+'² ÷ 2 = '+(r*r)+'π ÷ 2 = '+N+'π（平方厘米）','',null,textAns(N+'π'));q.textMode=1;return q;}
   if(k===6){var r=rndInt(2,12),C=2*3.14*r,S=3.14*r*r;return Q('一个圆形花坛半径 '+r+' 米，绕花坛走一圈约 {{0}} 米，花坛占地约 {{1}} 平方米（π 取 3.14）。',[[+C.toFixed(2)],[+S.toFixed(2)]],'一圈是周长 C=2πr，占地是面积 S=πr²。','C = 2 × 3.14 × '+r+' = '+C.toFixed(2)+'，S = 3.14 × '+r+'² = '+S.toFixed(2));}
   var r5=rndInt(1,18),corr=(2*3.14*r5).toFixed(2),mo=mkOpts(corr,[(3.14*r5*r5).toFixed(2),(3.14*r5).toFixed(2),(2*3.14*r5+1).toFixed(2)],3);
   return Q('半径 '+r5+' 厘米的圆，周长约是 {{0}} 厘米。',[[mo[1]]],'周长是 C = 2πr，不是面积。','C = '+(2*3.14*r5).toFixed(2)+'（厘米）','',[mo[0]]);

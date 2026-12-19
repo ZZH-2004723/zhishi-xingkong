@@ -2149,7 +2149,7 @@ GENY12.fanyi=function(){
 };
 GENY12.liangci=function(){
  var e=pick(LIANGCI),k=rndInt(0,3),r;
- if(k===0){r=mkOpts(e[1],e[2].concat(LIANGCI.filter(function(x){return x[1]!==e[1];}).map(function(x){return x[1];})));
+ if(k===0){r=mkOpts(e[1],e[2],3);
   return Q('一（{{0}}）'+e[0]+'，括号里填哪个量词？',[[r[1]]],'想想平时我们怎么说。','一'+e[1]+e[0],'',[r[0]]);}
  if(k===1){r=mkOpts(e[0],LIANGCI.filter(function(x){return x[0]!==e[0];}).map(function(x){return x[0];}));
   return Q('量词「一'+e[1]+'」能搭配下面哪样东西？（{{0}}）',[[r[1]]],'量词要和东西搭配。','一'+e[1]+e[0],'',[r[0]]);}
@@ -2603,7 +2603,7 @@ GENY34.guanci=function(){
  return TQ('「'+e[2]+'」这个搭配是正确的',false,'修饰语和中心词要搭配合适','正确说法是「'+e[1]+'」');
 };
 GENY34.chengyu=function(){
- var e=pick(CY34),k=rndInt(0,3),r,others=CY34.filter(function(x){return x[0]!==e[0];});
+ var e=pick(CY34),k=rndInt(0,3),r,others=CY34.filter(function(x){return x[0]!==e[0]&&x[1]!==e[1];});
  if(k===0){r=mkOpts(e[1],others.map(function(x){return x[1];}));
   return Q('成语「'+e[0]+'」的意思是？（{{0}}）',[[r[1]]],'想想这个成语讲的故事或画面。','「'+e[0]+'」：'+e[1],'',[r[0]]);}
  if(k===1){r=mkOpts(e[0],others.map(function(x){return x[0];}));
@@ -4965,7 +4965,7 @@ function judge56(){return JUDGE56._all();}
 function czRevRows(T){var out=T.filter(function(x){return x&&x[1]&&x[2];});return out;}
 function czRev(T){
  var rows=czRevRows(T),e=pick(rows),k=rndInt(0,1),r;
- if(k===0){r=mkOpts(e[0],rows.filter(function(x){return x[0]!==e[0];}).map(function(x){return x[0];}));
+ if(k===0){r=mkOpts(e[0],rows.filter(function(x){return x[0]!==e[0]&&x[1]!==e[1];}).map(function(x){return x[0];}));
   return Q('音序是「'+e[1]+'」的字是下面哪一个？（{{0}}）',[[r[1]]],'音序是拼音首字母的大写。','「'+e[0]+'」的音序是 '+e[1],'',[r[0]]);}
  r=mkOpts(e[0],rows.filter(function(x){return x[0]!==e[0]&&x[2]!==e[2];}).map(function(x){return x[0];}));
  return Q('部首是「'+e[2]+'」的字是下面哪一个？（{{0}}）',[[r[1]]],'想想这个部首的字都有哪些。','「'+e[0]+'」的部首是「'+e[2]+'」','',[r[0]]);
@@ -4973,7 +4973,7 @@ function czRev(T){
 var _cz34=GENY34.chazidian;GENY34.chazidian=function(){return rndInt(0,1)===0?czRev(CZD34):_cz34();};
 var _cz56=GENY56.chazidian;GENY56.chazidian=function(){return rndInt(0,1)===0?czRev(CZD56):_cz56();};
 /* 成语反向：意思→成语 */
-function cyRev(T){var e=pick(T),r;var others=T.filter(function(x){return x[0]!==e[0];}).map(function(x){return x[0];});
+function cyRev(T){var e=pick(T),r;var others=T.filter(function(x){return x[0]!==e[0]&&x[1]!==e[1];}).map(function(x){return x[0];});
  r=mkOpts(e[0],others);
  return Q('「'+e[1]+'」说的是哪个成语？（{{0}}）',[[r[1]]],'读懂意思再对号入座。','是成语「'+e[0]+'」','',[r[0]]);}
 var _cy34=GENY34.chengyu;GENY34.chengyu=function(){return rndInt(0,1)===0?cyRev(CY34):_cy34();};
@@ -4982,7 +4982,7 @@ var _cy56=GENY56.chengyu;GENY56.chengyu=function(){return rndInt(0,1)===0?cyRev(
 function jfRev(){
  var p=pick(JF34),k=rndInt(0,1),r;
  if(k===0){var syn=pick(p[1].length>1?[p[1]]:JF34.filter(function(x){return x!==p;}).map(function(x){return x[1];}));
-  var pool=JF34.filter(function(x){return x[1]!==syn;}).map(function(x){return x[1];});
+  var pool=JF34.filter(function(x){return x[1]!==syn&&x[0]!==p[0];}).map(function(x){return x[1];});
   r=mkOpts(syn,pool.slice(0,20));
   return Q('「'+p[0]+'」的近义词是？（{{0}}）',[[r[1]]],'意思相近的词是近义词。','「'+p[0]+'」的近义词是「'+syn+'」','',[r[0]]);}
  var q=pick(JF34),r2=mkOpts(q[0]+'和'+q[2],JF34.filter(function(x){return x!==q;}).map(function(x){return x[0]+'和'+x[1];}));
@@ -5056,7 +5056,7 @@ GENY12.pinyin=function(){
 };
 var _fy12=GENY12.fanyi;
 GENY12.fanyi=function(){
- if(rndInt(0,1)===0){var p=pick(FANYI),q=pick(FANYI),r=mkOpts(p,FANYI.filter(function(x){return x!==p;}).map(function(x){return x[0]+'和'+x[1];}));
+ if(rndInt(0,1)===0){var p=pick(FANYI),correct=p[0]+'和'+p[1],pool=[];FANYI.forEach(function(x){if(x===p)return;var s=x[0]+'和'+p[0];var anti=FANYI.some(function(z){return (z[0]+'和'+z[1]===s)||(z[1]+'和'+z[0]===s);});if(!anti&&pool.indexOf(s)<0)pool.push(s);});var r=mkOpts(correct,pool);
   return Q('下面哪一组是反义词？（{{0}}）',[[r[1]]],'意思相反的词才是反义词。','「'+p[0]+'」和「'+p[1]+'」是反义词','',[r[0]]);}
  return _fy12();
 };

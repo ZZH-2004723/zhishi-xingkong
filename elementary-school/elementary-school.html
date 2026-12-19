@@ -5114,10 +5114,19 @@ function gsfValidate(correct){
   return got===c;
  };
 }
+/* 上句展示：原句已带句末标点就原样保留；低年级诗句未带标点时通常按位置补全（第1、3句用逗号，第2、4句用句号）。 */
+var GSF_END_FIX={江南:['，','。','。','，']}; /* 《江南》第3句后为句号、第4句后为逗号，不按奇偶位置推断 */
+function gsfUpText(up,idx,title){
+ var s=String(up==null?'':up).replace(/\s+$/,'');
+ if(/[，。！？；：、,.!?;:]$/.test(s))return s;
+ var fix=title&&GSF_END_FIX[title];
+ if(fix&&fix[idx])return s+fix[idx];
+ return s+(idx%2===0?'，':'。');
+}
 /* 从诗句数组生成「上句→填下句」填空题；lines 为字符串数组 */
 function gsfFill(title,lines){
  var li=rndInt(1,lines.length-1),up=lines[li-1],down=lines[li];
- var q=Q('古诗《'+title+'》填空：「'+up.replace(/[，,]$/,'')+'，＿＿＿＿」\n请把下一句写在横线上：{{0}}',[[down]],'背诵全诗，按诗意写出下一句。','下一句是「'+down+'」','',null,gsfValidate(down));
+ var q=Q('古诗《'+title+'》填空：「'+gsfUpText(up,li-1,title)+'＿＿＿＿」\n请把下一句写在横线上：{{0}}',[[down]],'背诵全诗，按诗意写出下一句。','下一句是「'+down+'」','',null,gsfValidate(down));
  q.textMode=1;return q;
 }
 /* 50% 走原选择题，50% 走填空 —— 古诗题一半换成填空 */

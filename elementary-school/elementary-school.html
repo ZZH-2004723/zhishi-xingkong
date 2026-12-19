@@ -690,7 +690,12 @@ main{position:relative;z-index:10;height:100%;perspective:1400px}
     <div class="set-row">
       <button class="btn btn-sm ghost" id="btnClearRec" type="button">清空评分记录</button>
     </div>
-    <p class="muted">积分、做题记录和考试记录只保存在这台设备的浏览器里。</p>
+    <h4>语音朗读</h4>
+    <div class="set-row"><label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="setTtsOn"> 开启语音朗读</label></div>
+    <div class="set-row"><label style="display:inline-flex;align-items:center;gap:8px">语速 <input type="range" id="setTtsRate" min="0.6" max="1.4" step="0.1" value="0.9"></label></div>
+    <div class="set-row"><label style="display:inline-flex;align-items:center;gap:8px">音色 <select id="setTtsVoice"></select></label></div>
+    <div class="set-row"><button class="btn btn-sm" id="btnTtsTest" type="button">试听效果</button></div>
+    <p class="muted" id="ttsTip">朗读设置、积分、做题记录和考试记录只保存在这台设备的浏览器里。</p>
   </div>
 </div>
 
@@ -1680,7 +1685,45 @@ var DEMOS56=[
    语文学科（一 · 二年级）：拼音 / 笔顺 / 字词 / 句子 / 古诗
    展示形式：翻卡、描红、连线、词块、逐句点亮 + 浏览器朗读
    ============================================================ */
-function speak(txt){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(txt));u.lang='zh-CN';u.rate=0.72;speechSynthesis.speak(u);}catch(e){}}
+/* ===== 统一朗读中枢：配置 / 嗓音 / 文本清洗 / 文案模板 / 容错 ===== */
+var TTS_CFG={on:true,rate:0.9,voice:''};
+try{var _tt=LS.get('tts',null);if(_tt&&typeof _tt==='object'){TTS_CFG.on=_tt.on!==false;TTS_CFG.rate=(+_tt.rate)||0.9;TTS_CFG.voice=_tt.voice||'';}}catch(e){}
+function ttsSave(){try{LS.set('tts',TTS_CFG);}catch(e){}}
+var TTS_VOICES=[],TTS_WARNED=false;
+function ttsPickVoices(){try{TTS_VOICES=(window.speechSynthesis&&speechSynthesis.getVoices?speechSynthesis.getVoices():[]).filter(function(v){return /^zh/i.test(v.lang||'');});}catch(e){TTS_VOICES=[];}}
+try{if(window.speechSynthesis&&speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',ttsPickVoices);}catch(e){}
+ttsPickVoices();
+/* 朗读前统一清洗：换行/竖线/省略号→停顿，去书名号引号括号、间隔号、拉丁字母、emoji、空白 */
+function ttsClean(txt){
+  var s=String(txt==null?'':txt);
+  s=s.replace(/\r?\n/g,'，').replace(/[|｜]/g,'，').replace(/…+/g,'，');
+  s=s.replace(/[《》「」『』〈〉【】\[\]()<>]/g,'');
+  s=s.replace(/[·・]/g,'').replace(/[A-Za-z]/g,'');
+  s=s.replace(/[\uD83C-\uDBFF\uDC00-\uDFFF\u2600-\u27BF]/g,'');
+  s=s.replace(/\s+/g,'').replace(/^[，、；：。]+/,'');
+  return s.trim();
+}
+/* 朗读文案模板：统一分隔符与措辞，避免各模块口径不一 */
+function ttsAnswer(a){return '答案是，'+a;}
+function ttsClass(k,v){return '这是'+k+'，'+v;}
+function speak(txt){
+  try{
+    if(!TTS_CFG.on)return;
+    if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){if(!TTS_WARNED){TTS_WARNED=true;}return;}
+    var s=ttsClean(txt);if(!s)return;
+    try{if(speechSynthesis.paused)speechSynthesis.resume();}catch(e){}
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(s);
+    u.lang='zh-CN';u.rate=TTS_CFG.rate;u.pitch=1;u.volume=1;
+    if(TTS_VOICES.length){
+      var v=TTS_CFG.voice?TTS_VOICES.filter(function(x){return x.voiceURI===TTS_CFG.voice;})[0]:null;
+      if(!v)v=TTS_VOICES.filter(function(x){return /^zh[-_]?CN/i.test(x.lang);})[0]||TTS_VOICES[0];
+      if(v){u.voice=v;u.lang=v.lang;}
+    }
+    u.onend=function(){};u.onerror=function(){};
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
 function mkOpts(correct,pool,n){var arr=[correct],t=0;n=n||4;
  while(arr.length<n&&t++<300){var o=pool[Math.floor(Math.random()*pool.length)];if(arr.indexOf(o)<0)arr.push(o);}
  /* 凑不满时用重复的干扰项补位，绝不用正确答案补位（否则出现多个正确选项） */
@@ -1758,6 +1801,7 @@ var DEMOSY12=[
  brief:['每个音节由声母和韵母组成：声母在前，韵母在后，如 sh＋ān＝山。','声母 23 个：b p m f d t n l g k h j q x zh ch sh r z c s y w；韵母有 a o e i u ü、ai ei ui、an en in、ang eng ing ong。','整体认读音节 16 个要整体记：zhi chi shi ri zi ci si、yi wu yu、ye yue yuan、yin yun ying。','点字卡换字，点「翻转卡片」按钮翻到背面看拼音，还能听朗读。'],
  tip:'点一张字卡听读音，点翻转按钮看拼音，认一认声母和韵母。',
  ctrls:[{t:'btns',k:'c',label:'点一张字卡',opts:['日','月','水','火','山','木'],val:0},{t:'flip',k:'f',label:'翻转卡片',val:0}],
+ onCtl:function(st,k){if(k==='c'||k==='f')speak(PYCARDS[st.c][0]);},
  formula:function(s){var e=PYCARDS[s.c];return '「'+e[0]+'」读 '+e[1]+'　＝ 声母 '+e[2]+' ＋ 韵母 '+e[3];},
  svg:function(s){
   var e=PYCARDS[s.c],sx=Math.abs(Math.cos(s.f/100*Math.PI)),back=(s.f>50),out='';
@@ -2335,7 +2379,7 @@ var DEMOSY34=[
  tip:'点一个句子，看括号里该架哪座关联词桥。',
  ctrls:[{t:'btns',k:'c',label:'点一个句子',opts:['下雨·不上学','天冷·准时到','会唱歌·会跳舞','下雨·延期','多读多写·提高'],val:0}],
  formula:function(s){var e=GL34[s.c],pp=e[0].split('|');return pp[0]+'（'+e[1][0]+'）'+(pp[1]||'');},
- onCtl:function(st,k){if(k==='c'){var e=GL34[st.c];speak(e[0].replace('|','，')+e[1][0].replace(/……/g,'，'));}},
+ onCtl:function(st,k){if(k==='c'){var e=GL34[st.c];speak(e[0]+'，'+e[1][0]);}},
  svg:function(s){
   var e=GL34[s.c],out='',parts=e[0].split('|');
   out+=T(300,80,'选出正确的关联词',22,'#eef2ff');
@@ -2391,7 +2435,7 @@ var DEMOSY34=[
  tip:'点一个例句，看它用了哪种修辞魔法。',
  ctrls:[{t:'btns',k:'c',label:'点一个例句',opts:['比喻 1','拟人 1','排比 1','夸张 1','比喻 2','拟人 2'],val:0}],
  formula:function(s){var e=XC34[s.c];return e[1]+'：'+e[0];},
- onCtl:function(st,k){if(k==='c'){var e=XC34[st.c];speak('这是'+e[1]+'句：'+e[0]);}},
+ onCtl:function(st,k){if(k==='c'){var e=XC34[st.c];speak(ttsClass(e[1]+'句',e[0]));}},
  svg:function(s){
   var e=XC34[s.c],out='',per=e[0].length>18?12:16,lines=[];
   for(var i=0;i<e[0].length;i+=per)lines.push(e[0].slice(i,i+per));
@@ -2424,7 +2468,7 @@ var DEMOSY34=[
  tip:'点一个短文，看问题，想一想再翻出答案。',
  ctrls:[{t:'btns',k:'c',label:'点一个短文',opts:['秋天的落叶','小蜜蜂','翠鸟捕鱼','蚂蚁搬家','雾在哪里','风筝'],val:0},{t:'btns',k:'q',label:'看问题',opts:['问题 1','问题 2','问题 3'],val:0},{t:'btns',k:'show',label:'翻出答案',opts:['想一想','看答案'],val:0}],
  formula:function(s){var y=YD34.find(function(x){return x[0]===YD_KEYS[s.c];}),qi=2+s.q*4;return '《'+y[0]+'》'+y[qi];},
- onCtl:function(st,k){if(k==='show'&&st.show){var y=YD34.find(function(x){return x[0]===YD_KEYS[st.c];}),qi=2+st.q*4;speak('答案是，'+y[qi+1]);}},
+ onCtl:function(st,k){if(k==='show'&&st.show){var y=YD34.find(function(x){return x[0]===YD_KEYS[st.c];}),qi=2+st.q*4;speak(ttsAnswer(y[qi+1]));}},
  svg:function(s){
   var y=YD34.find(function(x){return x[0]===YD_KEYS[s.c];}),qi=2+s.q*4,qa=[y[qi],y[qi+1],y[qi+2],y[qi+3]],out='';
   out+=T(300,52,'《'+y[0]+'》',22,'#96ffaa');
@@ -2832,7 +2876,7 @@ var DEMOSY56=[
  tip:'点一个句子，看括号里该架哪座关联词桥。',
  ctrls:[{t:'btns',k:'c',label:'点一个句子',opts:['困难·坚持','失败·不灰心','干等·打电话','辛苦·不麻烦','爱护·更美','答应·做到'],val:0}],
  formula:function(s){var e=GL56[s.c],pp=e[0].split('|');return pp[0]+'（'+e[1][0]+'）'+(pp[1]||'');},
- onCtl:function(st,k){if(k==='c'){var e=GL56[st.c];speak(e[0].replace('|','，')+e[1][0].replace(/……/g,'，'));}},
+ onCtl:function(st,k){if(k==='c'){var e=GL56[st.c];speak(e[0]+'，'+e[1][0]);}},
  svg:function(s){
   var e=GL56[s.c],pp=e[0].split('|'),out='';
   out+=T(300,80,'选出正确的关联词',22,'#eef2ff');
@@ -2883,7 +2927,7 @@ var DEMOSY56=[
  tip:'点一个例句，看它用了哪种修辞。',
  ctrls:[{t:'btns',k:'c',label:'点一个例句',opts:['打比方','反问','设问','对偶','夸张','拟人'],val:0}],
  formula:function(s){var e=XC56[s.c];return e[1]+'：'+e[0];},
- onCtl:function(st,k){if(k==='c'){var e=XC56[st.c];speak('这是'+e[1]+'：'+e[0]);}},
+ onCtl:function(st,k){if(k==='c'){var e=XC56[st.c];speak(ttsClass(e[1],e[0]));}},
  svg:function(s){
   var e=XC56[s.c],out='',per=15,lines=[];
   for(var i=0;i<e[0].length;i+=per)lines.push(e[0].slice(i,i+per));
@@ -2913,7 +2957,7 @@ var DEMOSY56=[
  tip:'点一个短文，看问题，想一想再翻出答案。',
  ctrls:[{t:'btns',k:'c',label:'点一个短文',opts:['滴水穿石','蚂蚁的力量','书——知识的海洋','蚂蚁和玻璃杯','奇妙的电脑世界','雨中的伞'],val:0},{t:'btns',k:'q',label:'看问题',opts:['问题 1','问题 2','问题 3'],val:0},{t:'btns',k:'show',label:'翻出答案',opts:['想一想','看答案'],val:0}],
  formula:function(s){var y=YD56.find(function(x){return x[0]===YDK[s.c];}),qi=2+s.q*4;return '《'+y[0]+'》'+y[qi];},
- onCtl:function(st,k){if(k==='show'&&st.show){var y=YD56.find(function(x){return x[0]===YDK[st.c];}),qi=2+st.q*4;speak('答案是，'+y[qi+1]);}},
+ onCtl:function(st,k){if(k==='show'&&st.show){var y=YD56.find(function(x){return x[0]===YDK[st.c];}),qi=2+st.q*4;speak(ttsAnswer(y[qi+1]));}},
  svg:function(s){
   var y=YD56.find(function(x){return x[0]===YDK[s.c];}),qi=2+s.q*4,qa=[y[qi],y[qi+1],y[qi+2],y[qi+3]],out='';
   out+=T(300,52,'《'+y[0]+'》',22,'#96ffaa');
@@ -2929,7 +2973,7 @@ var DEMOSY56=[
  tip:'点一篇文言文，看名句和译文，还能听朗读。',
  ctrls:[{t:'btns',k:'c',label:'点一篇',opts:['司马光','守株待兔','精卫填海','王戎不取道旁李','伯牙鼓琴','学弈'],val:0},{t:'btns',k:'show',label:'对照',opts:['看原文','看译文'],val:0}],
  formula:function(s){var e=WY.find(function(x){return x[0]===WYK[s.c];});return '《'+e[0]+'》'+(s.show?'译文':'原文');},
- onCtl:function(st,k){if(k==='c'||k==='show'){var e=WY.find(function(x){return x[0]===WYK[st.c];});speak(st.show?e[2]:e[1].slice(0,40));}},
+ onCtl:function(st,k){if(k==='c'||k==='show'){var e=WY.find(function(x){return x[0]===WYK[st.c];});speak(st.show?e[2]:e[1].replace(/([。！？])/g,'$1\n'));}},
  svg:function(s){
   var e=WY.find(function(x){return x[0]===WYK[s.c];}),out='';
   out+=T(300,58,'《'+e[0]+'》',26,'#ffcf8c');
@@ -2961,7 +3005,7 @@ var DEMOSY56=[
  tip:'点一个例句，看它用了哪种说明方法。',
  ctrls:[{t:'btns',k:'c',label:'点一个例句',opts:['列数字 1','打比方','作比较','举例子','列数字 2','打比方 2'],val:0}],
  formula:function(s){var e=SM[s.c];return e[1]+'：'+e[0];},
- onCtl:function(st,k){if(k==='c'){var e=SM[st.c];speak('这是'+e[1]+'：'+e[0]);}},
+ onCtl:function(st,k){if(k==='c'){var e=SM[st.c];speak(ttsClass(e[1],e[0]));}},
  svg:function(s){
   var e=SM[s.c],out='',per=16,lines=[];
   for(var i=0;i<e[0].length;i+=per)lines.push(e[0].slice(i,i+per));
@@ -2977,7 +3021,7 @@ var DEMOSY56=[
  tip:'点一个例句，看它从哪个角度描写人物。',
  ctrls:[{t:'btns',k:'c',label:'点一个例句',opts:['外貌 1','动作 1','语言 1','心理 1','神态 1','外貌 2'],val:0}],
  formula:function(s){var e=RW[s.c];return e[1]+'：'+e[0];},
- onCtl:function(st,k){if(k==='c'){var e=RW[st.c];speak('这是'+e[1]+'：'+e[0]);}},
+ onCtl:function(st,k){if(k==='c'){var e=RW[st.c];speak(ttsClass(e[1],e[0]));}},
  svg:function(s){
   var e=RW[s.c],out='',per=16,lines=[];
   for(var i=0;i<e[0].length;i+=per)lines.push(e[0].slice(i,i+per));
@@ -5437,12 +5481,25 @@ $('#mConfirmClose').addEventListener('click',closeConfirm);
 $('#cfCancel').addEventListener('click',closeConfirm);
 $('#mConfirm').addEventListener('click',function(e){if(e.target===this)closeConfirm();});
 $('#cfOk').addEventListener('click',function(){var cb=cfCb;closeConfirm();if(cb)cb();});
+function fillTtsUI(){
+  var on=$('#setTtsOn'),rate=$('#setTtsRate'),voice=$('#setTtsVoice'),tip=$('#ttsTip');
+  if(!on||!rate||!voice)return;
+  on.checked=TTS_CFG.on;rate.value=TTS_CFG.rate;
+  voice.innerHTML='<option value="">自动（系统默认）</option>';
+  TTS_VOICES.forEach(function(v){var o=document.createElement('option');o.value=v.voiceURI;o.textContent=v.name+'（'+v.lang+'）';voice.appendChild(o);});
+  voice.value=TTS_CFG.voice||'';
+  if(!window.speechSynthesis){on.disabled=true;rate.disabled=true;voice.disabled=true;if(tip)tip.textContent='当前浏览器不支持语音朗读，朗读设置不可用。';}
+}
 function openSet(){
-  $('#setScore').textContent=String(score);renderRecords();
+  $('#setScore').textContent=String(score);renderRecords();fillTtsUI();
   $('#mSet').hidden=false;
 }
 $('#btnSet').addEventListener('click',openSet);
 $('#mSetClose').addEventListener('click',function(){$('#mSet').hidden=true;});
+$('#setTtsOn').addEventListener('change',function(){TTS_CFG.on=this.checked;ttsSave();});
+$('#setTtsRate').addEventListener('input',function(){TTS_CFG.rate=+this.value;ttsSave();});
+$('#setTtsVoice').addEventListener('change',function(){TTS_CFG.voice=this.value;ttsSave();});
+$('#btnTtsTest').addEventListener('click',function(){ttsPickVoices();speak('同学们好，欢迎来到知识星空，我们一起学习吧。');});
 $('#mSet').addEventListener('click',function(e){if(e.target===this)this.hidden=true;});
 $('#btnScore').addEventListener('click',function(){$('#bigScore').textContent=String(score);$('#mScore').hidden=false;});
 $('#mScoreClose').addEventListener('click',function(){$('#mScore').hidden=true;});

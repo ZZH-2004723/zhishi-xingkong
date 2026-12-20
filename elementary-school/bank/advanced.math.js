@@ -305,7 +305,7 @@ fig:function(v){var w=v.P/6,W=2*w*4,H=2*w*4;return svg(230,150,'<rect x="'+(115-
  a:function(v){return [v.big,v.m];},
  h:'把小数看作 1 份，大数是 k 份，一共 k+1 份。',
  e:function(v){return '小数 = '+v.s+' ÷ '+(v.k+1)+' = '+v.m+'，大数 = '+v.m+' × '+v.k+' = '+v.big;},
- validate:function(v){return function(vals){return String(vals[0])===String(v.big)&&String(vals[1])===String(v.m);};}
+ validate:function(v){return function(vals){return parseAnswer(vals[0])===parseAnswer(v.big)&&parseAnswer(vals[1])===parseAnswer(v.m);};}
 },{
  v:{k:[2,3,4],m:[8,12,15,20]},
  fix:function(v){v.d=v.m*(v.k-1);v.big=v.m*v.k;},
@@ -313,7 +313,7 @@ fig:function(v){var w=v.P/6,W=2*w*4,H=2*w*4;return svg(230,150,'<rect x="'+(115-
  a:function(v){return [v.big,v.m];},
  h:'把小数看作 1 份，大数比小数多 k−1 份。',
  e:function(v){return '小数 = '+v.d+' ÷ '+(v.k-1)+' = '+v.m+'，大数 = '+v.m+' × '+v.k+' = '+v.big;},
- validate:function(v){return function(vals){return String(vals[0])===String(v.big)&&String(vals[1])===String(v.m);};}
+ validate:function(v){return function(vals){return parseAnswer(vals[0])===parseAnswer(v.big)&&parseAnswer(vals[1])===parseAnswer(v.m);};}
 },{
  v:{x:[5,6,8,10],a:[3,5,7],b:[2,3,4],c:[4,6,8]},
  fix:function(v){v.d=(v.x+v.a)*v.b-v.c;},
@@ -338,7 +338,7 @@ fig:function(v){var w=v.P/6,W=2*w*4,H=2*w*4;return svg(230,150,'<rect x="'+(115-
  a:function(v){return [v.c,v.r];},
  h:'提示：每只鸡有 2 条腿，每只兔有 4 条腿。假设全是鸡，先算出兔的只数。',
  e:function(v){return '假设全是鸡：'+(2*v.h)+' 条腿，比实际少 '+(v.f-2*v.h)+' 条；每只兔多 2 条腿，兔 = '+(v.f-2*v.h)+' ÷ 2 = '+v.r+' 只，鸡 = '+v.h+' − '+v.r+' = '+v.c+' 只';},
- validate:function(v){return function(vals){return String(vals[0])===String(v.c)&&String(vals[1])===String(v.r);};}
+ validate:function(v){return function(vals){return parseAnswer(vals[0])===parseAnswer(v.c)&&parseAnswer(vals[1])===parseAnswer(v.r);};}
 }];
 
   var g56=[{
@@ -488,7 +488,7 @@ fig:function(v){return svg(180,180,'<path d="M20,20 L160,20 L160,160 L20,160 Z" 
  a:function(v){return [v.a1,v.a2,v.a3];},
  h:'先求总份数，再求每份是多少。',
  e:function(v){return '总份数 = '+v.A+'+'+v.B+'+'+v.C+' = '+v.sum+'，每份 = '+v.s+' ÷ '+v.sum+' = '+v.k+'，三份为 '+v.a1+'、'+v.a2+'、'+v.a3;},
- validate:function(v){return function(vals){return String(vals[0])===String(v.a1)&&String(vals[1])===String(v.a2)&&String(vals[2])===String(v.a3);};}
+ validate:function(v){return function(vals){return parseAnswer(vals[0])===parseAnswer(v.a1)&&parseAnswer(vals[1])===parseAnswer(v.a2)&&parseAnswer(vals[2])===parseAnswer(v.a3);};}
 },{
  v:{x:[24,36,48,60]},
  fix:function(v){v.d=v.x*3/4-v.x/2;},

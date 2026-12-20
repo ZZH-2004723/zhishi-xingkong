@@ -756,11 +756,11 @@ function koujue(a,b){
 function parseAnswer(str){
   if(str==null)return NaN;
   var s=String(str).trim().replace(/\s+/g,'').replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);});
-  s=s.replace(/[个串颗张户本支盒元角分米厘只层栋人℃页]+$/,'').replace(/−/g,'-');
+  s=s.replace(/[个串颗张户本支盒元角分米厘只层栋人℃页]+$/,'').replace(/[−－]/g,'-').replace(/[．]/g,'.').replace(/[＋]/g,'+');
   if(s==='')return NaN;
   if(/^[-+]?\d+$/.test(s))return parseInt(s,10);
-  if(/^[-+]?\d+\.\d+$/.test(s))return parseFloat(s);
-  var map={'零':0,'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9};
+  if(/^[-+]?\d*\.\d*$/.test(s)&&s.indexOf('.')>=0)return parseFloat(s);
+  var map={'零':0,'一':1,'二':2,'两':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9};
   if(s==='十')return 10;
   var m=s.match(/^([一二三四五六七八九])?十([一二三四五六七八九])?$/);
   if(m)return (m[1]?map[m[1]]:1)*10+(m[2]?map[m[2]]:0);
@@ -2477,7 +2477,7 @@ var DEMOSY34=[
  tip:'点一个字，看用两种方法分别怎么查。',
  ctrls:[{t:'btns',k:'c',label:'点一个字',opts:['紫','聪','琴','察','猛','鹰'],val:0},{t:'btns',k:'m',label:'查法',opts:['音序查字法','部首查字法'],val:0}],
  formula:function(s){var e=CZD34.find(function(x){return x[0]===CZD_KEYS[s.c];});return s.m?'「'+e[0]+'」部首「'+e[2]+'」，除部首 '+e[3]+' 画':'「'+e[0]+'」音序 '+e[1]+'，音节 '+e[0].toLowerCase();},
- onCtl:function(st,k){if(k==='c'){var e=CZD34.find(function(x){return x[0]===CZD_KEYS[st.c];});speak(e[0]+'，音序'+e[1]+'，部首'+e[2]);}},
+ onCtl:function(st,k){if(k==='c'){var e=CZD34.find(function(x){return x[0]===CZD_KEYS[st.c];});speak(e[0]+'，音序字母 '+(({'A':'诶','B':'逼','C':'西','D':'迪','E':'伊','F':'艾弗','G':'吉','H':'艾尺','I':'爱','J':'杰','K':'开','L':'艾勒','M':'艾姆','N':'恩','O':'哦','P':'屁','Q':'丘','R':'阿尔','S':'艾斯','T':'踢','U':'优','V':'维','W':'达不溜','X':'艾克斯','Y':'歪','Z':'贼德'})[e[1]]||e[1])+'，部首'+e[2]);}},
  svg:function(s){
   var e=CZD34.find(function(x){return x[0]===CZD_KEYS[s.c];}),out='';
   out+=T(300,86,e[0],96,'#d8b8ff');
@@ -2624,7 +2624,7 @@ GENY34.guanlian=function(){
  var pairs=GL34.filter(function(x){return x!==e;}).map(function(x){return x[1][0];});
  if(k===0){r=mkOpts(e[1][0],pairs);
   return Q('选关联词：'+pp[0]+'（{{0}}）'+pp[1],[[r[1]]],'先读句子，弄清前后是因果、转折、递进还是假设。','应选「'+e[1][0]+'」','',[r[0]]);}
- var w=pick(pairs),ok2=(rndInt(0,1)===0),show=ok2?e[1][0]:w;
+ var w=pick(pairs.filter(function(x){return x!==e[1][0];})),ok2=(rndInt(0,1)===0),show=ok2?e[1][0]:w;
  return TQ('「'+pp[0]+'（'+show+'）'+pp[1]+'」这句话关联词用得对',ok2,'关联词要和句子的逻辑关系一致','正确的是「'+e[1][0]+'」');
 };
 /* 改病句输入式判分（宽松版）：病句常有不止一种合理改法，只要「确实改了原句 + 与标准改法语义高度一致」即判对。
@@ -3108,7 +3108,7 @@ GENY56.guanlian=function(){
  var pairs=GL56.filter(function(x){return x!==e;}).map(function(x){return x[1][0];});
  if(k===0){r=mkOpts(e[1][0],pairs);
   return Q('选关联词：'+pp[0]+'（{{0}}）'+pp[1],[[r[1]]],'先读句子弄清逻辑关系，再选关联词。','应选「'+e[1][0]+'」','',[r[0]]);}
- var w=pick(pairs),ok2=(rndInt(0,1)===0),show=ok2?e[1][0]:w;
+ var w=pick(pairs.filter(function(x){return x!==e[1][0];})),ok2=(rndInt(0,1)===0),show=ok2?e[1][0]:w;
  return TQ('「'+pp[0]+'（'+show+'）'+pp[1]+'」这句话关联词用得对',ok2,'关联词要和句子逻辑一致','正确的是「'+e[1][0]+'」');
 };
 GENY56.bingju=function(){
@@ -3149,7 +3149,7 @@ GENY56.xiuci=function(){
   return Q('修辞辨析：「'+e[0]+'」用了什么修辞？（{{0}}）',[[r[1]]],'设问自问自答，反问只问不答。','这句用了「'+e[1]+'」','',[r[0]]);}
  var isTrue=(rndInt(0,1)===0);
  if(isTrue)return TQ('「'+e[0]+'」是'+e[1],true,'对照修辞的特点判断','它确实用了'+e[1]+'的写法');
- var wrongMs=['比喻','反问','设问','对偶','夸张','拟人'].filter(function(x){return x!==e[1];});
+ var wrongMs=['比喻','反问','设问','对偶','夸张','拟人'].filter(function(x){return e[1].indexOf(x)<0;});
  return TQ('「'+e[0]+'」是'+pick(wrongMs),false,'对照修辞的特点判断','这句用的是'+e[1]);
 };
 /* 情景式古诗词：[诗题, 情景描述] */
@@ -4341,7 +4341,7 @@ function Q(stem,ans,hint,exp,fig,opts,validate){
 function textAns(){
   var wants=[].slice.call(arguments);
   return function(vals){
-    function norm(x){return String(x==null?'':x).replace(/\s+/g,'').replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);}).replace(/[π𝜋∏]/g,'π').replace(/−/g,'-').toLowerCase();}
+    function norm(x){return String(x==null?'':x).replace(/\s+/g,'').replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);}).replace(/[π𝜋∏]/gu,'π').replace(/[／/]/g,'/').replace(/[−－]/g,'-').toLowerCase();}
     for(var i=0;i<wants.length;i++){if(norm(vals[i])!==norm(wants[i]))return false;}
     return true;
   };

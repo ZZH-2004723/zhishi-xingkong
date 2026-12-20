@@ -767,6 +767,7 @@ function parseAnswer(str){
   if(s.length===1&&s in map)return map[s];
   return NaN;
 }
+window.parseAnswer=parseAnswer;   /* advanced.math.js 的 validate 在全局作用域调用 */
 
 /* ================= SVG 小工具 ================= */
 var uidSeq=0;
@@ -4269,9 +4270,11 @@ function buildPanel(d){
       fb.addEventListener('click',function(){
         if(flipping)return;
         flipping=true;
+        var curSt=st;
         var from=st[c.k],to=(from>50?0:100),t0=0,DUR=560;
         fb.classList.toggle('flipped',to>50);flipLabel();
         function frame(ts){
+          if(curSt!==st)return;
           if(!t0)t0=ts;
           var p=Math.min(1,(ts-t0)/DUR);
           var ease=p<0.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
@@ -4299,7 +4302,7 @@ function buildPanel(d){
       var inp=document.createElement('input');
       inp.type='range';inp.min=c.min;inp.max=c.max;inp.step=c.step;inp.value=c.val;inp.id='sl-'+c.k;
       inp.setAttribute('aria-label',c.label);
-      inp.addEventListener('input',function(){st[c.k]=parseInt(inp.value,10);if(d.fix)d.fix(st);syncCtrls(d);refresh(d);});
+      inp.addEventListener('input',function(){st[c.k]=parseInt(inp.value,10);if(d.fix)d.fix(st);syncCtrls(d);refresh(d);if(d.onCtl)d.onCtl(st,c.k);});
       wrap.appendChild(inp);
     }
     host.appendChild(wrap);
@@ -4543,7 +4546,7 @@ var GEN34={
     return Q('读作“'+readNum(n)+'”的数是 {{0}}。',[[idx]],'一位一位地读，中间的 0 只读一个零。','正确答案是 '+n,'',[arr.map(String)]);
   }
    if(k===3)return Q('由 '+q+' 个千和其余各位组成的数 '+n+'，省略千位后面的尾数约是 {{0}} 千。',[[Math.round(n/1000)]],'看百位上的数四舍五入。',n+' ≈ '+(Math.round(n/1000)*1000)+'（'+Math.round(n/1000)+' 千）');
-   if(k===5){var mq=q===9?q-1:q+1,m5=mq*1000+b*100+t*10+o,bg5=n>m5?0:1;return Q(n+' ○ '+m5+'，在○里填 {{0}}。',[[bg5]],'从最高位比起，哪一位上的数大，这个数就大。',n+(bg5?' ＞ ':' ＜ ')+m5,'',[['＞','＜']]);}
+   if(k===5){var mq=q===9?q-1:q+1,m5=mq*1000+b*100+t*10+o,bg5=n>m5?0:1;return Q(n+' ○ '+m5+'，在○里填 {{0}}。',[[bg5]],'从最高位比起，哪一位上的数大，这个数就大。',n+(bg5?' ＜ ':' ＞ ')+m5,'',[['＞','＜']]);}
    if(k===6){var ap6=Math.round(n/100)*100;return Q('省略 '+n+' 百位后面的尾数，约是 {{0}}。',[[ap6]],'看十位上的数，四舍五入。',n+' ≈ '+ap6);}
    if(k===7){var hb7=Math.floor(n/100),on7=n%100;return Q(n+' 是由 {{0}} 个百和 {{1}} 个一组成的。',[[hb7],[on7]],'整百数加上剩下的几十几。',n+' = '+hb7+' × 100 + '+on7);}
    return Q('读作“'+readNum(n)+'”的数，千位上是 {{0}}。',[[q]],'从右数第四位是千位。',readNum(n)+' 的千位是 '+q);
@@ -4599,7 +4602,7 @@ var GEN34={
    if(k===3){var d3=rndInt(5,9),a3=rndInt(1,d3-1),b3=rndInt(1,d3-a3);return Q('把 '+d3+' 份中的 '+a3+' 份和 '+b3+' 份合起来，是 {{0}}/'+d3+'。',[[a3+b3]],'分母不变，分子相加。','是 '+(a3+b3)+'/'+d3);}
    if(k===5){var d5=rndInt(5,9),a5=rndInt(1,d5-2),c5=rndInt(1,d5-1-a5);return Q(a5+'/'+d5+' + '+c5+'/'+d5+' = {{0}}/'+d5+'。',[[a5+c5]],'分母相同，分子相加，分母不变。',a5+'/'+d5+' + '+c5+'/'+d5+' = '+(a5+c5)+'/'+d5);}
    if(k===6){var d6=rndInt(5,9),a6=rndInt(2,d6-1),c6=rndInt(1,a6-1);return Q(a6+'/'+d6+' − '+c6+'/'+d6+' = {{0}}/'+d6+'。',[[a6-c6]],'分母相同，分子相减，分母不变。',a6+'/'+d6+' − '+c6+'/'+d6+' = '+(a6-c6)+'/'+d6);}
-   if(k===7){var d7=pick([5,6,7,8,9,10]),n7=rndInt(1,d7-1),m7=rndInt(1,d7-1);if(m7===n7)m7=n7===d7-1?n7-1:n7+1;var bg7=n7>m7?0:1;return Q(n7+'/'+d7+' ○ '+m7+'/'+d7+'，在○里填 {{0}}。',[[bg7]],'分母相同，分子大的那个分数大。',n7+'/'+d7+(bg7?' ＞ ':' ＜ ')+m7+'/'+d7,'',[['＞','＜']]);}
+   if(k===7){var d7=pick([5,6,7,8,9,10]),n7=rndInt(1,d7-1),m7=rndInt(1,d7-1);if(m7===n7)m7=n7===d7-1?n7-1:n7+1;var bg7=n7>m7?0:1;return Q(n7+'/'+d7+' ○ '+m7+'/'+d7+'，在○里填 {{0}}。',[[bg7]],'分母相同，分子大的那个分数大。',n7+'/'+d7+(bg7?' ＜ ':' ＞ ')+m7+'/'+d7,'',[['＞','＜']]);}
    var d4=rndInt(5,9),a4=rndInt(2,d4-1),b4=rndInt(1,a4-1);
   return Q(a4+'/'+d4+' − '+b4+'/'+d4+' = {{0}}/'+d4+'。',[[a4-b4]],'分母不变，分子相减。',a4+'/'+d4+' − '+b4+'/'+d4+' = '+(a4-b4)+'/'+d4);
  },
@@ -4612,7 +4615,7 @@ var GEN34={
    if(k===4){var y4=rndInt(1,9),j4=rndInt(1,9);return Q(y4+'.'+j4+' − 0.'+j4+' = {{0}}',[[y4]],'小数点对齐。',y4+'.'+j4+' − 0.'+j4+' = '+y4);}
    if(k===6){var a6=rndInt(1,9),b6=rndInt(1,9),d6=rndInt(1,9),e6=rndInt(1,9),t6=(a6*10+d6)+(b6*10+e6);return Q(a6+'.'+d6+' + '+b6+'.'+e6+' = {{0}}',[[parseFloat(Math.floor(t6/10)+'.'+(t6%10))]],'小数点对齐，十分位相加，满十进一。',a6+'.'+d6+' + '+b6+'.'+e6+' = '+Math.floor(t6/10)+'.'+(t6%10));}
    if(k===7){var a7=rndInt(2,9),b7=rndInt(1,9),d7=rndInt(1,9),e7=rndInt(1,9),x7=a7*10+d7,y7=b7*10+e7;if(x7<y7){var tp7=x7;x7=y7;y7=tp7;}var t7=x7-y7;return Q(Math.floor(x7/10)+'.'+(x7%10)+' − '+Math.floor(y7/10)+'.'+(y7%10)+' = {{0}}',[[parseFloat(Math.floor(t7/10)+'.'+(t7%10))]],'小数点对齐，不够减时向前一位借 1。',Math.floor(x7/10)+'.'+(x7%10)+' − '+Math.floor(y7/10)+'.'+(y7%10)+' = '+Math.floor(t7/10)+'.'+(t7%10));}
-   if(k===8){var a8=rndInt(0,9),d8=rndInt(1,9),b8=rndInt(0,9),e8=rndInt(1,9);if(a8===b8&&d8===e8)e8=d8===9?d8-1:d8+1;var x8=a8*10+d8,y8=b8*10+e8,bg8=x8>y8?0:1;return Q(a8+'.'+d8+' ○ '+b8+'.'+e8+'，在○里填 {{0}}。',[[bg8]],'先比整数部分，相同再比十分位。',a8+'.'+d8+(bg8?' ＞ ':' ＜ ')+b8+'.'+e8,'',[['＞','＜']]);}
+   if(k===8){var a8=rndInt(0,9),d8=rndInt(1,9),b8=rndInt(0,9),e8=rndInt(1,9);if(a8===b8&&d8===e8)e8=d8===9?d8-1:d8+1;var x8=a8*10+d8,y8=b8*10+e8,bg8=x8>y8?0:1;return Q(a8+'.'+d8+' ○ '+b8+'.'+e8+'，在○里填 {{0}}。',[[bg8]],'先比整数部分，相同再比十分位。',a8+'.'+d8+(bg8?' ＜ ':' ＞ ')+b8+'.'+e8,'',[['＞','＜']]);}
    var y5=rndInt(2,9),j5=rndInt(1,9);return Q(y5+' 元 '+j5+' 角 = {{0}} 角',[[y5*10+j5]],'1 元 = 10 角。',y5+' 元 '+j5+' 角 = '+(y5*10+j5)+' 角');
  },
   clock24:function(){
@@ -4682,7 +4685,7 @@ var GEN34={
   vals[0]+=rem;
   if(k===0)return Q('小军 '+n+' 次跳绳的成绩是 '+vals.join('、')+'，平均每次跳 {{0}} 下。',[[avg]],'平均数 = 总数 ÷ 次数。','('+vals.join(' + ')+') ÷ '+n+' = '+avg+'（下）');
   if(k===1)return Q('兴趣小组 '+n+' 人共采集标本 '+sum+' 件，平均每人采集 {{0}} 件。',[[avg]],'总数 ÷ 人数 = 平均数。',sum+' ÷ '+n+' = '+avg+'（件）');
-   if(k===2){var mx=Math.max.apply(null,vals),mn=Math.min.apply(null,vals);return Q('这组数据平均数是 '+avg+'，最大值与最小值的差是 {{0}}。',[[mx-mn]],'先找最大最小，再相减。',mx+' − '+mn+' = '+(mx-mn));}
+   if(k===2){var mx=Math.max.apply(null,vals),mn=Math.min.apply(null,vals);return Q('数据 '+vals.join('、')+' 的平均数是 '+avg+'，最大值与最小值的差是 {{0}}。',[[mx-mn]],'先找最大最小，再相减。',mx+' − '+mn+' = '+(mx-mn));}
    if(k===4){return Q('条形统计图里，第一组读数是 {{0}}，第二组读数是 {{1}}。',[[vals[0]],[vals[1]]],'看直条顶端对着纵轴的刻度。','第一组 '+vals[0]+'，第二组 '+vals[1]);}
    if(k===5){return Q('数据 '+vals.join('、')+' 的平均数是 {{0}}。',[[avg]],'平均数 = 总和 ÷ 个数。','('+vals.join(' + ')+') ÷ '+n+' = '+avg);}
    if(k===6){return Q('某班 '+n+' 个小组平均每组收集 '+avg+' 个塑料瓶，一共收集 {{0}} 个。',[[sum]],'总数 = 平均数 × 个数。',avg+' × '+n+' = '+sum+'（个）');}
@@ -5249,7 +5252,7 @@ var POOL={g12:12500,g34:30000,g56:5500,y12:9289,y34:9456,y56:9203};
 function grade(q,vals){
   if(q.validate)return !!q.validate(vals);
   for(var i=0;i<q.ans.length;i++){
-    var got=parseAnswer(vals[i]),ok=false;
+    var got=parseAnswer(vals&&vals[i]),ok=false;
     for(var j=0;j<q.ans[i].length;j++){if(q.ans[i][j]===got){ok=true;break;}}
     if(!ok)return false;
   }
@@ -5946,7 +5949,7 @@ function runSelfTest(){
 function selfTest(){
   return (typeof ensureChineseData==='function'?ensureChineseData():Promise.resolve()).then(function(){return runSelfTest();});
 }
-window.__mathStar={selfTest:selfTest,openDemo:openDemo,openPractice:openPractice,setView:setView,DEMOS:DEMOS,GEN:GEN,GENS:GENS,GRADES:GRADES,getGrade:function(){return curGrade;},grade:grade,
+window.__mathStar={selfTest:selfTest,openDemo:openDemo,openPractice:openPractice,setView:setView,get DEMOS(){return DEMOS;},get GEN(){return GEN;},GENS:GENS,GRADES:GRADES,getGrade:function(){return curGrade;},grade:grade,
   state:function(){return {score:score,exams:exams.length,cur:cur,
     view:$('#view-home').hidden?($('#view-sky').hidden?($('#view-demo').hidden?($('#view-practice').hidden?'exam':'practice'):'demo'):'sky'):'home'};}};
 

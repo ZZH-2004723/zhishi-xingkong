@@ -743,7 +743,10 @@ var LS={
   get:function(k,d){try{var v=localStorage.getItem('mathstar.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
   set:function(k,v){try{localStorage.setItem('mathstar.'+k,JSON.stringify(v));}catch(e){}}
 };
-var score=LS.get('score',0),lit=LS.get('lit',{}),exams=LS.get('exams',[]);
+var _scoreRaw=LS.get('score',0),_litRaw=LS.get('lit',{}),_examsRaw=LS.get('exams',[]);
+var score=(typeof _scoreRaw==='number'&&isFinite(_scoreRaw)&&_scoreRaw>=0)?Math.floor(_scoreRaw):0;
+var lit=(_litRaw&&typeof _litRaw==='object'&&!Array.isArray(_litRaw))?_litRaw:{};
+var exams=Array.isArray(_examsRaw)?_examsRaw.filter(function(r){return r&&typeof r==='object';}):[];
 
 var CN='零一二三四五六七八九';
 function cnNum(n){if(n<10)return CN[n];var t=Math.floor(n/10),o=n%10;return (t===1?'':CN[t])+'十'+(o?CN[o]:'');}
@@ -1107,7 +1110,7 @@ var DEMOS12=[
  ctrls:[{t:'range',k:'d',label:'两条边张开（度）',min:10,max:180,step:10,val:60},{t:'range',k:'l',label:'边的长短',min:1,max:3,step:1,val:2}],
  formula:function(s){var t=s.d===90?'直角':(s.d<90?'锐角':'钝角');return '这是'+t+'（'+s.d+'°），和边的长短无关';},
  svg:function(s){
-  var vx=200,vy=300,len=105*s.l,a=s.d*Math.PI/180,out='';
+  var vx=200,vy=300,a=s.d*Math.PI/180,len=Math.min(105*s.l,190/Math.max(0.001,Math.abs(Math.cos(a))),285/Math.max(0.001,Math.sin(a))),out='';
   out+=L(vx,vy,vx+len,vy,'#fff',4)+L(vx,vy,vx+Math.cos(a)*len,vy-Math.sin(a)*len,'#fff',4);
   if(s.d===90)out+='<path d="M'+(vx+24)+' '+vy+'V'+(vy-24)+'H'+vx+'" fill="none" stroke="'+PINK+'" stroke-width="2.5"/>';
   else out+='<path d="M'+(vx+48)+' '+vy+' A48 48 0 0 0 '+(vx+Math.cos(a)*48).toFixed(1)+' '+(vy-Math.sin(a)*48).toFixed(1)+'" fill="none" stroke="'+PINK+'" stroke-width="2.5"/>';
@@ -1260,7 +1263,7 @@ var DEMOS34=[
  tip:'拖动“平均分成几份”和“涂色几份”，看分数怎么变。',
  ctrls:[{t:'range',k:'d',label:'平均分成几份',min:2,max:10,step:1,val:4},{t:'range',k:'n',label:'涂色几份',min:1,max:10,step:1,val:3}],
  fix:function(s){if(s.n>s.d)s.n=s.d;},
- formula:function(s){return '涂色部分占整体的 '+s.n+'/'+s.d+'　读作：'+CN[s.d]+'分之'+CN[s.n];},
+ formula:function(s){return '涂色部分占整体的 '+s.n+'/'+s.d+'　读作：'+cnNum(s.d)+'分之'+cnNum(s.n);},
  svg:function(s){
   var sw=480/s.d,x0=60,y=170,out='',i;
   for(i=0;i<s.d;i++)out+=R(x0+i*sw,y,sw,84,4,'fill="'+(i<s.n?'rgba(255,140,200,.65)':'rgba(255,255,255,.08)')+'" stroke="rgba(255,255,255,.55)" stroke-width="2"');
@@ -1552,7 +1555,7 @@ var DEMOS56=[
  ctrls:[{t:'range',k:'r',label:'半径（厘米）',min:1,max:9,step:1,val:3}],
  formula:function(s){return '半径 r = '+s.r+' 厘米　直径 d = 2 × '+s.r+' = '+(2*s.r)+' 厘米';},
  svg:function(s){
-  var r=50+s.r*16,cx=300,cy=180,rx=cx+r*0.7071,ry=cy-r*0.7071,out='';
+  var r=50+s.r*14,cx=300,cy=180,rx=cx+r*0.7071,ry=cy-r*0.7071,out='';
   out+='<circle cx="300" cy="180" r="'+r+'" fill="rgba(255,140,200,.16)" stroke="'+PINK+'" stroke-width="3"/>';
   out+=C(cx,cy,5,GOLD)+T(cx+12,cy-8,'O',17,GOLD,'start');
   out+=L(cx,cy,rx,ry,CYAN,2.5)+T((cx+rx)/2+12,(cy+ry)/2-4,'r='+s.r,15,CYAN,'start');
@@ -1702,7 +1705,7 @@ function ttsClean(txt){
   s=s.replace(/[·・]/g,'').replace(/[A-Za-z]/g,'');
   s=s.replace(/[\uD83C-\uDBFF\uDC00-\uDFFF\u2600-\u27BF]/g,'');
   s=s.replace(/\s+/g,'').replace(/^[，、；：。]+/,'');
-  return s.trim();
+  return s.replace(/，{2,}/g,'，').trim();
 }
 /* 朗读文案模板：统一分隔符与措辞，避免各模块口径不一 */
 function ttsAnswer(a){return '答案是，'+a;}
@@ -1916,7 +1919,7 @@ var DEMOSY12=[
   out+=R(195,36,210,210,18,'fill="rgba(255,255,255,.92)" stroke="rgba(170,200,255,.6)" stroke-width="3"');
   out+='<image href="img/lc-'+LC_IMG[c]+'.webp" x="200" y="41" width="200" height="200" preserveAspectRatio="xMidYMid meet"/>';
   out+=T(300,296,'一'+e[1]+e[0],38,'#fff');
-  out+=T(300,346,'「'+e[1]+'」'+e[2].split('：')[1],15,'#aab7ea');
+  out+=T(300,346,e[2],15,'#aab7ea');
   return S(600,400,out);
  }},
 {id:'dieci',name:'叠词游乐场',tag:'AABB',col:[230,170,255],
@@ -2944,7 +2947,7 @@ var DEMOSY56=[
 {id:'yuedu',name:'阅读理解进阶',tag:'读短文',col:[150,255,200],
  brief:['高年级阅读要求更高：概括主要内容、体会思想感情、理解重点词句。','答案还是在短文里，但要用自己的话组织。'],
  tip:'点一个短文，看问题，想一想再翻出答案。',
- ctrls:[{t:'btns',k:'c',label:'点一个短文',opts:['滴水穿石','蚂蚁的力量','书——知识的海洋','蚂蚁和玻璃杯','奇妙的电脑世界','雨中的伞'],val:0},{t:'btns',k:'q',label:'看问题',opts:['问题 1','问题 2','问题 3'],val:0},{t:'btns',k:'show',label:'翻出答案',opts:['想一想','看答案'],val:0}],
+ ctrls:[{t:'btns',k:'c',label:'点一个短文',opts:['滴水穿石','蚂蚁的力量','书——知识的海洋','两只蚂蚁','奇妙的电脑世界','雨中的伞'],val:0},{t:'btns',k:'q',label:'看问题',opts:['问题 1','问题 2','问题 3'],val:0},{t:'btns',k:'show',label:'翻出答案',opts:['想一想','看答案'],val:0}],
  formula:function(s){var y=YD56.find(function(x){return x[0]===YDK[s.c];}),qi=2+s.q*4;return '《'+y[0]+'》'+y[qi];},
  onCtl:function(st,k){if(k==='show'&&st.show){var y=YD56.find(function(x){return x[0]===YDK[st.c];}),qi=2+st.q*4;speak(ttsAnswer(y[qi+1]));}},
  svg:function(s){
@@ -2979,7 +2982,7 @@ var DEMOSY56=[
  tip:'点一本名著，翻看作者和主要内容。',
  ctrls:[{t:'btns',k:'c',label:'点一本名著',opts:['西游记','鲁滨逊漂流记','童年','昆虫记','汤姆·索亚历险记','草房子'],val:0},{t:'flip',k:'f',label:'翻转卡片',val:0}],
  formula:function(s){var e=MS.find(function(x){return x[0]===MSK[s.c];});return '《'+e[0]+'》'+e[1]+'　'+e[2];},
- onCtl:function(st,k){if(k==='f'&&st.f>50){var e=MS.find(function(x){return x[0]===MSK[st.c];});speak('《'+e[0]+'》，作者是'+e[1]+'，讲了'+e[2]+'的故事');}},
+ onCtl:function(st,k){if(k==='f'&&st.f>50){var e=MS.find(function(x){return x[0]===MSK[st.c];});speak('《'+e[0]+'》，作者是'+e[1]+'，讲了'+e[2].replace(/故事$/,'')+'的故事');}},
  svg:function(s){
   var e=MS.find(function(x){return x[0]===MSK[s.c];}),out='',sx=Math.abs(Math.cos(s.f/100*Math.PI)),back=(s.f>50);
   out+=R(130,55,340,240,18,'fill="rgba(200,170,255,.08)" stroke="rgba(200,170,255,.55)" stroke-width="3"');
@@ -4219,6 +4222,7 @@ function loop(now){time=now/1000;render();requestAnimationFrame(loop);}
 var cur=-1,st=null,hideTimer=null,curView='home';
 var navStack=[];
 function setView(v,noPush){
+  if(window.speechSynthesis&&window.speechSynthesis.cancel)window.speechSynthesis.cancel();
   if(!noPush&&curView&&curView!==v&&v!=='home')navStack.push(curView);
   if(v==='home')navStack.length=0;
   var bk=$('#btnNavBack');if(bk)bk.hidden=(navStack.length===0);
@@ -5326,7 +5330,8 @@ function checkPrac(){
   for(i=0;i<vals.length;i++){if(vals[i]===''){pracFb('bad','还有空没填完哦。');return;}}
   prac.locked=true;prac.ui.lock();
   if(grade(prac.q,vals)){
-    score++;LS.set('score',score);showScore(true);
+    if(typeof score!=='number'||!isFinite(score)||score<0)score=0;
+    score=Math.min(score+1,999999);LS.set('score',score);showScore(true);
     pracFb('ok','✓ 答对啦！+1 积分。'+prac.q.exp);
     setTimeout(function(){if(tok===prac.token)newPracQ();},1200);
   }else{
@@ -5439,6 +5444,7 @@ function submitExam(){
   });
   var total=exam.qs.length,dur=Math.floor((Date.now()-exam.start)/1000);
   var rec={t:Date.now(),sj:curSubject,lv:GRADES[curGrade].name,score:sc,total:100,right:right,count:total,dur:dur};
+  if(!Array.isArray(exams))exams=[];
   exams.unshift(rec);if(exams.length>30)exams=exams.slice(0,30);
   LS.set('exams',exams);
   var res=document.createElement('div');res.className='paper-result';
@@ -5455,9 +5461,11 @@ function submitExam(){
 /* ================= 设置与积分弹层 ================= */
 function renderRecords(){
   var host=$('#records');host.innerHTML='';
+  if(!Array.isArray(exams))exams=[];
   if(!exams.length){host.innerHTML='<p class="muted">还没有考试记录。</p>';return;}
   var pad=function(n){return n<10?'0'+n:n;};
   exams.forEach(function(r){
+    if(!r||typeof r!=='object')return;
     var d=new Date(r.t),el=document.createElement('div');el.className='rec';
     el.innerHTML=esc(d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes()))+
       '　'+esc(r.sj||'数学')+' · '+esc(r.lv||'—')+
@@ -5512,10 +5520,11 @@ $('#btnClearRec').addEventListener('click',function(){
 $('#tabSky').addEventListener('click',function(){setView('sky');});
 $('#tabExam').addEventListener('click',function(){
   if(curSubject==='道德与法治'){$('#mSoonMsg').textContent='道德与法治暂未设置模拟考试，敬请期待！';$('#mSoon').hidden=false;return;}
+  if(curView==='exam')return;
   setView('exam');
 });
 $('#btnHome').addEventListener('click',function(){setView('home');});
-$('#btnMother').addEventListener('click',function(){location.href='../';});
+$('#btnMother').addEventListener('click',function(){location.href='../index.html';});
 $('#btnNavBack').addEventListener('click',function(){var p=navStack.pop();if(p)setView(p,true);else setView('home');});
 function syncHome(){
   ['g12','g34','g56','y12'].forEach(function(g){var b=$('#'+g);if(b)b.classList.toggle('primary',g===curGrade);});
